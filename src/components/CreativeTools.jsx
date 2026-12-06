@@ -1,0 +1,75 @@
+import { useState } from "react";
+import { Headphones, Pause, Pencil, Play, Smile, Sparkles } from "lucide-react";
+import useAmbientSound from "../hooks/useAmbientSound";
+import GraffitiCanvas from "./GraffitiCanvas";
+
+export default function CreativeTools({ t }) {
+  const { playing, failed, toggle } = useAmbientSound();
+  const [graffiti, setGraffiti] = useState(false);
+  const [petFed, setPetFed] = useState(false);
+  const [stickers, setStickers] = useState(0);
+  return (
+    <aside className="creative-tools" aria-label={t.explore}>
+      <div className="tools-heading">
+        <Sparkles size={16} aria-hidden="true" />
+        <h2>{t.explore}</h2>
+      </div>
+      <div className="audio-controls">
+        <Headphones size={22} aria-hidden="true" />
+        <button
+          className="creative-button"
+          onClick={toggle}
+          aria-pressed={playing}
+        >
+          {playing ? (
+            <Pause size={15} aria-hidden="true" />
+          ) : (
+            <Play size={15} aria-hidden="true" />
+          )}
+          {playing ? t.stopAudio : t.audio}
+        </button>
+        <p>{t.audioNote}</p>
+        {failed && <p role="status">{t.audioError}</p>}
+      </div>
+      <button className="creative-button" onClick={() => setGraffiti(true)}>
+        <Pencil size={15} aria-hidden="true" />
+        {t.graffiti}
+      </button>
+      <button
+        className="creative-button"
+        onClick={() => setStickers((value) => Math.min(value + 1, 6))}
+        disabled={stickers === 6}
+      >
+        <Sparkles size={15} aria-hidden="true" />
+        {t.stickers}
+      </button>
+      {stickers > 0 && (
+        <>
+          <div className="sticker-board" aria-label={`${stickers} ✳`}>
+            {Array.from({ length: stickers }, (_, index) => (
+              <span
+                key={index}
+                style={{ rotate: `${index * 25 - 20}deg` }}
+                aria-hidden="true"
+              >
+                {["✳", "{ }", "⚡"][index % 3]}
+              </span>
+            ))}
+          </div>
+          <button className="creative-button" onClick={() => setStickers(0)}>
+            {t.removeStickers}
+          </button>
+        </>
+      )}
+      <button
+        className={`pet-button ${petFed ? "pet-fed" : ""}`}
+        onClick={() => setPetFed((value) => !value)}
+        aria-pressed={petFed}
+      >
+        <Smile size={35} aria-hidden="true" />
+        <span>{petFed ? t.petHappy : t.pet}</span>
+      </button>
+      {graffiti && <GraffitiCanvas t={t} onClose={() => setGraffiti(false)} />}
+    </aside>
+  );
+}

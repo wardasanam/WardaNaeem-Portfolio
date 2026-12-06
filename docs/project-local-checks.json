@@ -1,0 +1,22 @@
+[
+  {
+    "name": "TaskDrops",
+    "core": "passed",
+    "errors": []
+  },
+  {
+    "name": "LOFI-STUDY-ROOM",
+    "core": "passed",
+    "errors": []
+  },
+  {
+    "name": "shoes-shop",
+    "core": "passed",
+    "errors": []
+  },
+  {
+    "name": "language-app",
+    "core": "passed",
+    "errors": []
+  }
+]

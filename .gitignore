@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Browser diagnostics; curated evidence lives in docs/.
+playwright-report/
+test-results/

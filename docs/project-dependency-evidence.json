@@ -1,0 +1,308 @@
+{
+  "react-expense-tracker": {
+    "sha": "e12a8200d1da2eb5fb943168910f8b6451c0ce99",
+    "dependencies": [
+      "@testing-library/dom",
+      "@testing-library/jest-dom",
+      "@testing-library/react",
+      "@testing-library/user-event",
+      "chart.js",
+      "firebase",
+      "framer-motion",
+      "lucide-react",
+      "react",
+      "react-chartjs-2",
+      "react-dom",
+      "react-scripts",
+      "web-vitals"
+    ],
+    "devDependencies": [
+      "autoprefixer",
+      "gh-pages",
+      "postcss",
+      "tailwindcss"
+    ]
+  },
+  "memory-game": {
+    "sha": "cbcf47de892d675c63b2a1e13dd65802a65fa601",
+    "dependencies": [
+      "@testing-library/dom",
+      "@testing-library/jest-dom",
+      "@testing-library/react",
+      "@testing-library/user-event",
+      "react",
+      "react-dom",
+      "react-scripts",
+      "web-vitals"
+    ],
+    "devDependencies": [
+      "gh-pages"
+    ]
+  },
+  "react-ai-chat-app": {
+    "sha": "910820c3a89251d2877aba2f77e543cebebddcb0",
+    "dependencies": [
+      "@testing-library/dom",
+      "@testing-library/jest-dom",
+      "@testing-library/react",
+      "@testing-library/user-event",
+      "react",
+      "react-dom",
+      "react-markdown",
+      "react-scripts",
+      "react-syntax-highlighter",
+      "web-vitals"
+    ],
+    "devDependencies": [
+      "gh-pages"
+    ]
+  },
+  "mystery-chain-app": {
+    "sha": "d5921d6ba828dc61c6a650b813c4dd4790a21e51",
+    "dependencies": [
+      "@testing-library/dom",
+      "@testing-library/jest-dom",
+      "@testing-library/react",
+      "@testing-library/user-event",
+      "firebase",
+      "framer-motion",
+      "lucide-react",
+      "react",
+      "react-dom",
+      "react-scripts",
+      "web-vitals"
+    ],
+    "devDependencies": [
+      "autoprefixer",
+      "postcss",
+      "tailwindcss"
+    ]
+  },
+  "whatever": {
+    "sha": "07e539d50b41f0326f6eae89eb64f1efd6d8f4f9",
+    "dependencies": [
+      "firebase",
+      "lucide-react",
+      "react",
+      "react-dom"
+    ],
+    "devDependencies": [
+      "@eslint/js",
+      "@types/react",
+      "@types/react-dom",
+      "@vitejs/plugin-react",
+      "autoprefixer",
+      "eslint",
+      "eslint-plugin-react-hooks",
+      "eslint-plugin-react-refresh",
+      "gh-pages",
+      "globals",
+      "postcss",
+      "tailwindcss",
+      "vite"
+    ]
+  },
+  "gym-app": {
+    "sha": "c9ba72c8f4be57d99c7151f46981c3d875e03fc6",
+    "dependencies": [
+      "lucide-react",
+      "react",
+      "react-dom"
+    ],
+    "devDependencies": [
+      "@eslint/js",
+      "@types/react",
+      "@types/react-dom",
+      "@vitejs/plugin-react",
+      "autoprefixer",
+      "eslint",
+      "eslint-plugin-react-hooks",
+      "eslint-plugin-react-refresh",
+      "gh-pages",
+      "globals",
+      "postcss",
+      "tailwindcss",
+      "vite"
+    ]
+  },
+  "instagram-clone": {
+    "sha": "059004dcb7040592a0d7fc93031713f9f683f92b",
+    "dependencies": [
+      "@tailwindcss/postcss",
+      "react",
+      "react-dom"
+    ],
+    "devDependencies": [
+      "@eslint/js",
+      "@types/react",
+      "@types/react-dom",
+      "@vitejs/plugin-react",
+      "autoprefixer",
+      "eslint",
+      "eslint-plugin-react-hooks",
+      "eslint-plugin-react-refresh",
+      "gh-pages",
+      "globals",
+      "postcss",
+      "tailwindcss",
+      "vite"
+    ]
+  },
+  "LOFI-STUDY-ROOM": {
+    "sha": "86e7c426da6aefbd1f8c3333ea9a8853a8a571a8",
+    "dependencies": [
+      "lucide-react",
+      "react",
+      "react-dom"
+    ],
+    "devDependencies": [
+      "@eslint/js",
+      "@types/react",
+      "@types/react-dom",
+      "@vitejs/plugin-react",
+      "autoprefixer",
+      "eslint",
+      "eslint-plugin-react-hooks",
+      "eslint-plugin-react-refresh",
+      "gh-pages",
+      "globals",
+      "postcss",
+      "tailwindcss",
+      "vite"
+    ]
+  },
+  "what-to-watch": {
+    "sha": "d127c317774c42ab71ff0d4394adc91ae19b2b0c",
+    "dependencies": [
+      "lucide-react",
+      "react",
+      "react-dom"
+    ],
+    "devDependencies": [
+      "@eslint/js",
+      "@tailwindcss/postcss",
+      "@types/react",
+      "@types/react-dom",
+      "@vitejs/plugin-react",
+      "autoprefixer",
+      "eslint",
+      "eslint-plugin-react-hooks",
+      "eslint-plugin-react-refresh",
+      "gh-pages",
+      "globals",
+      "postcss",
+      "tailwindcss",
+      "vite"
+    ]
+  },
+  "TaskDrops": {
+    "sha": "ab55f68c1676baf2a9573f89fe8abca470dc0d55",
+    "dependencies": [
+      "@testing-library/dom",
+      "@testing-library/jest-dom",
+      "@testing-library/react",
+      "@testing-library/user-event",
+      "framer-motion",
+      "react",
+      "react-dom",
+      "react-scripts",
+      "web-vitals"
+    ],
+    "devDependencies": [
+      "gh-pages"
+    ]
+  },
+  "language-app": {
+    "sha": "e6afc5ef6042fdd7f05797fdbb49b735eeaa9afd",
+    "dependencies": [
+      "lucide-react",
+      "react",
+      "react-dom"
+    ],
+    "devDependencies": [
+      "@eslint/js",
+      "@types/react",
+      "@types/react-dom",
+      "@vitejs/plugin-react",
+      "autoprefixer",
+      "eslint",
+      "eslint-plugin-react-hooks",
+      "eslint-plugin-react-refresh",
+      "gh-pages",
+      "globals",
+      "postcss",
+      "tailwindcss",
+      "vite"
+    ]
+  },
+  "shoes-shop": {
+    "sha": "52447f1c606e5639c7cbd5d318dbb5ea18425c20",
+    "dependencies": [
+      "lucide-react",
+      "react",
+      "react-dom"
+    ],
+    "devDependencies": [
+      "@eslint/js",
+      "@types/react",
+      "@types/react-dom",
+      "@vitejs/plugin-react",
+      "autoprefixer",
+      "eslint",
+      "eslint-plugin-react-hooks",
+      "eslint-plugin-react-refresh",
+      "gh-pages",
+      "globals",
+      "postcss",
+      "tailwindcss",
+      "vite"
+    ]
+  },
+  "spill-the-tea": {
+    "sha": "4fdcff75832f6fdb111a9176f843f9a8ae4fbaa6",
+    "dependencies": [
+      "firebase",
+      "lucide-react",
+      "react",
+      "react-dom"
+    ],
+    "devDependencies": [
+      "@eslint/js",
+      "@types/react",
+      "@types/react-dom",
+      "@vitejs/plugin-react",
+      "autoprefixer",
+      "eslint",
+      "eslint-plugin-react-hooks",
+      "eslint-plugin-react-refresh",
+      "gh-pages",
+      "globals",
+      "postcss",
+      "tailwindcss",
+      "vite"
+    ]
+  },
+  "real-state": {
+    "sha": "f89378911c2b4d07f145e3b11852946be056bfa1",
+    "dependencies": [
+      "lucide-react",
+      "react",
+      "react-dom"
+    ],
+    "devDependencies": [
+      "@eslint/js",
+      "@types/react",
+      "@types/react-dom",
+      "@vitejs/plugin-react",
+      "autoprefixer",
+      "eslint",
+      "eslint-plugin-react-hooks",
+      "eslint-plugin-react-refresh",
+      "gh-pages",
+      "globals",
+      "postcss",
+      "tailwindcss",
+      "vite"
+    ]
+  }
+}

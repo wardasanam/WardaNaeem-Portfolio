@@ -1,0 +1,42 @@
+{
+  "measuredAt": "2026-12-06T14:51:42.943Z",
+  "lighthouseVersion": "13.7.0",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "mode": "mobile",
+  "url": "http://127.0.0.1:4175/WardaNaeem-Portfolio/",
+  "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "metrics": {
+    "first-contentful-paint": {
+      "value": 765.1276,
+      "unit": "millisecond",
+      "display": "0.8 s"
+    },
+    "largest-contentful-paint": {
+      "value": 765.1276,
+      "unit": "millisecond",
+      "display": "0.8 s"
+    },
+    "speed-index": {
+      "value": 765.1276,
+      "unit": "millisecond",
+      "display": "0.8 s"
+    },
+    "total-blocking-time": {
+      "value": 16.936199999999985,
+      "unit": "millisecond",
+      "display": "20 ms"
+    },
+    "cumulative-layout-shift": {
+      "value": 0.002951628087636693,
+      "unit": "unitless",
+      "display": "0.003"
+    }
+  },
+  "warnings": [],
+  "conditions": "One lab run per mode against the local production build. Not a field measurement or deployed GitHub Pages result."
+}

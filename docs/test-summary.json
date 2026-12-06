@@ -1,0 +1,258 @@
+{
+  "stats": {
+    "startTime": "2026-12-06T14:50:11.448Z",
+    "duration": 75653.16500000001,
+    "expected": 49,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "browser": "Chromium",
+  "checks": [
+    {
+      "title": "Recruiter 1440px en: navigation, projects, images",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Creative 1440px en: all four themes",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Recruiter 1440px de: navigation, projects, images",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Creative 1440px de: all four themes",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Recruiter 1920px en: navigation, projects, images",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Creative 1920px en: all four themes",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Recruiter 1920px de: navigation, projects, images",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Creative 1920px de: all four themes",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Recruiter 1280px en: navigation, projects, images",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Creative 1280px en: all four themes",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Recruiter 1280px de: navigation, projects, images",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Creative 1280px de: all four themes",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Recruiter 768px en: navigation, projects, images",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Creative 768px en: all four themes",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Recruiter 768px de: navigation, projects, images",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Creative 768px de: all four themes",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Recruiter 390px en: navigation, projects, images",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Creative 390px en: all four themes",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Recruiter 390px de: navigation, projects, images",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Creative 390px de: all four themes",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Recruiter 360px en: navigation, projects, images",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Creative 360px en: all four themes",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Recruiter 360px de: navigation, projects, images",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Creative 360px de: all four themes",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Language survives reload and mode changes; browser Back returns to recruiter",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Creative bundle is lazy and homepage makes no external requests",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Demonstration reactions, saved posts, comments, hub and developer view",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Keyboard skip, focus visibility, modal focus trap and Escape",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Audio starts actual oscillators and closes context on mode exit",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Reduced motion disables transitions in both modes and the hub",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "WCAG 2.2 AA automated checks: recruiter, en",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "WCAG 2.2 AA automated checks: tiktok, en",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "WCAG 2.2 AA automated checks: instagram, en",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "WCAG 2.2 AA automated checks: facebook, en",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "WCAG 2.2 AA automated checks: twitter, en",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "WCAG 2.2 AA automated checks: recruiter, de",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "WCAG 2.2 AA automated checks: tiktok, de",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "WCAG 2.2 AA automated checks: instagram, de",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "WCAG 2.2 AA automated checks: facebook, de",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "WCAG 2.2 AA automated checks: twitter, de",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "GitHub Pages base, metadata, favicon and share image resolve",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Language and modes work when browser storage is unavailable",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "Audio failure is reported without showing a false playing state",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "WCAG dynamic view: hub, en, mobile",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "WCAG dynamic view: developer, en, mobile",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "WCAG dynamic view: graffiti, en, mobile",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "WCAG dynamic view: hub, de, mobile",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "WCAG dynamic view: developer, de, mobile",
+      "status": "expected",
+      "errors": []
+    },
+    {
+      "title": "WCAG dynamic view: graffiti, de, mobile",
+      "status": "expected",
+      "errors": []
+    }
+  ]
+}

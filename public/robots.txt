@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /WardaNaeem-Portfolio/
+Sitemap: https://wardasanam.github.io/WardaNaeem-Portfolio/sitemap.xml
