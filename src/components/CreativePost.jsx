@@ -3,16 +3,21 @@ import { Bookmark, Heart, MessageCircle } from "lucide-react";
 import ExternalLink from "./ExternalLink";
 import { assetUrl } from "../utils/browser";
 
-export default function CreativePost({ project, lang, t, theme }) {
-  const [liked, setLiked] = useState(false);
-  const [saved, setSaved] = useState(false);
+export default function CreativePost({
+  project,
+  lang,
+  t,
+  theme,
+  activity,
+  updateActivity,
+}) {
+  const { liked = false, saved = false, comments = [] } = activity ?? {};
   const [comment, setComment] = useState("");
-  const [comments, setComments] = useState([]);
   const [showComments, setShowComments] = useState(false);
   function addComment(event) {
     event.preventDefault();
     if (!comment.trim()) return;
-    setComments((previous) => [...previous, comment.trim()].slice(-10));
+    updateActivity({ comments: [...comments, comment.trim()].slice(-10) });
     setComment("");
   }
   return (
@@ -47,7 +52,7 @@ export default function CreativePost({ project, lang, t, theme }) {
         <p className="post-stack">{project.stack.join(" / ")}</p>
         <div className="post-actions">
           <button
-            onClick={() => setLiked((value) => !value)}
+            onClick={() => updateActivity({ liked: !liked })}
             aria-label={`${liked ? t.unlike : t.like}: ${project.title} · ${liked ? 1 : 0}`}
             aria-pressed={liked}
           >
@@ -62,12 +67,12 @@ export default function CreativePost({ project, lang, t, theme }) {
             onClick={() => setShowComments((value) => !value)}
             aria-label={`${t.commentLabel}: ${project.title}`}
             aria-expanded={showComments}
-            aria-controls={`comments-${project.id}`}
+            aria-controls={showComments ? `comments-${project.id}` : undefined}
           >
             <MessageCircle size={21} aria-hidden="true" />
           </button>
           <button
-            onClick={() => setSaved((value) => !value)}
+            onClick={() => updateActivity({ saved: !saved })}
             aria-label={`${saved ? t.unsave : t.save}: ${project.title}`}
             aria-pressed={saved}
           >

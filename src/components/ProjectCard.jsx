@@ -29,9 +29,9 @@ export default function ProjectCard({ project, index, lang, t }) {
       </div>
       <div className="project-links">
         <ExternalLink href={project.source}>{t.source}</ExternalLink>
-        <ExternalLink href={project.demo}>
-          {t.demo.replace(" ↗", "")}
-        </ExternalLink>
+        {project.demo && (
+          <ExternalLink href={project.demo}>{t.demo}</ExternalLink>
+        )}
       </div>
       <details className="project-details">
         <summary>{t.details}</summary>

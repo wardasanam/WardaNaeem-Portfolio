@@ -11,7 +11,11 @@
     "preview": "vite preview",
     "test": "playwright test",
     "test:report": "playwright show-report",
-    "measure:performance": "node scripts/measure-performance.mjs"
+    "measure:performance": "node scripts/measure-performance.mjs",
+    "build:pages": "vite build --mode pages",
+    "preview:pages": "vite preview --mode pages",
+    "test:server": "node --test scripts/measurement-preview.test.mjs",
+    "test:pages": "PORTFOLIO_TEST_TARGET=pages playwright test --grep @startup"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",
@@ -35,5 +39,8 @@
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.19",
     "vite": "^7.2.4"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
   }
 }

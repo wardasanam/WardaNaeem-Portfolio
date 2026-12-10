@@ -5,6 +5,7 @@ export default function GraffitiCanvas({ t, onClose }) {
   const dialog = useRef(null);
   const canvas = useRef(null);
   const drawing = useRef(false);
+  const [erasing, setErasing] = useState(false);
   const [stars, setStars] = useState(0);
 
   useEffect(() => {
@@ -16,6 +17,20 @@ export default function GraffitiCanvas({ t, onClose }) {
       if (opener instanceof HTMLElement) opener.focus();
     };
   }, []);
+
+  function wrapFocus(event) {
+    if (event.key !== "Tab") return;
+    const buttons = event.currentTarget.querySelectorAll("button:not(:disabled)");
+    const first = buttons[0];
+    const last = buttons[buttons.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 
   function point(event) {
     const bounds = canvas.current.getBoundingClientRect();
@@ -37,13 +52,17 @@ export default function GraffitiCanvas({ t, onClose }) {
     const context = canvas.current.getContext("2d");
     const { x, y } = point(event);
     context.strokeStyle = "#bda2ee";
-    context.lineWidth = 8;
+    context.globalCompositeOperation = erasing
+      ? "destination-out"
+      : "source-over";
+    context.lineWidth = erasing ? 35 : 8;
     context.lineCap = "round";
     context.lineTo(x, y);
     context.stroke();
   }
   function stamp() {
     const context = canvas.current.getContext("2d");
+    context.globalCompositeOperation = "source-over";
     context.font = "80px sans-serif";
     context.fillStyle = "#f0d195";
     context.fillText(
@@ -63,6 +82,7 @@ export default function GraffitiCanvas({ t, onClose }) {
       className="graffiti-dialog"
       aria-labelledby="graffiti-title"
       aria-describedby="graffiti-hint"
+      onKeyDown={wrapFocus}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -83,7 +103,7 @@ export default function GraffitiCanvas({ t, onClose }) {
         ref={canvas}
         width="1000"
         height="500"
-        aria-label={`${t.graffiti} · ${stars} ✳`}
+        aria-label={t.graffiti}
         onPointerDown={start}
         onPointerMove={draw}
         onPointerUp={() => {
@@ -100,7 +120,14 @@ export default function GraffitiCanvas({ t, onClose }) {
         <button className="creative-button" onClick={clear}>
           {t.clear}
         </button>
-        <span aria-live="polite">{stars} ✳</span>
+        <button
+          className="creative-button"
+          aria-pressed={erasing}
+          onClick={() => setErasing((value) => !value)}
+        >
+          {t.eraser}
+        </button>
+        <span aria-live="polite">{t.stampStatus(stars)}</span>
       </div>
     </dialog>
   );

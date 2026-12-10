@@ -20,11 +20,11 @@ export default function HeroArtwork({ t }) {
           <span />
           <span />
           <span />
-          <small>warda.dev / ideas</small>
+          <small>warda.dev / {t.artIdeas}</small>
           <ArrowUpRight size={13} />
         </div>
         <div className="window-body">
-          <div className="window-caption">DESIGN MEETS DEVELOPMENT</div>
+          <div className="window-caption">{t.artCaption}</div>
           <div className="art-heading">
             {t.graphicTitle}
             <br />
@@ -45,12 +45,12 @@ export default function HeroArtwork({ t }) {
       <div className="code-note">
         <div>
           <Code2 size={15} />
-          <span>thoughtfully-built.jsx</span>
+          <span>portfolio.jsx</span>
         </div>
         <code>
           <span>const</span> experience = {"{"}
           <br />
-          &nbsp; care: <b>'every detail'</b>,<br />
+          &nbsp; care: <b>{JSON.stringify(t.artCare)}</b>,<br />
           &nbsp; curiosity: <b>Infinity</b>
           <br />
           {"}"}

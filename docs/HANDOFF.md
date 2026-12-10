@@ -1,5 +1,7 @@
 # Portfolio V2 implementation handoff
 
+This page records the initial implementation. The [correction register](INDEPENDENT-REVIEW-CORRECTIONS.md) records current behavior and validation. The [README](../README.md) contains current build, deployment and rollback commands.
+
 Repository: https://github.com/wardasanam/WardaNaeem-Portfolio
 
 Review branch: `portfolio-v2`, based on `470cada2272fa7816de0f1098d02dd4d50ca68b8`. The exact published commit and PR link are supplied in the originating chat and GitHub's PR history. Main was preserved; no merge or deployment was performed. City Simulation 2 was not accessed.

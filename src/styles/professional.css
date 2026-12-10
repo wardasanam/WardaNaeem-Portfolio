@@ -1233,7 +1233,7 @@ p {
     font-size: 45px;
   }
 }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   html {
     scroll-padding-top: 20px;
   }
@@ -1593,7 +1593,7 @@ p {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .hero-art .orbit-one {
     width: 280px;
     height: 280px;
@@ -1634,7 +1634,7 @@ p {
 .contact-section .fine-print {
   font-size: 11px !important;
 }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .hero-intro {
     font-size: 14px;
   }
@@ -1649,5 +1649,46 @@ p {
   .section-description,
   .about-copy > p:not(.section-label) {
     font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-art {
+    width: 100%;
+    max-width: 272px;
+  }
+  .hero-art .orbit-two {
+    width: 275px;
+    left: 0;
+  }
+  .hero-art .art-cursor {
+    right: 0;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 11vw, 44px);
+  }
+  .hero-socials {
+    gap: 12px;
+  }
+  .hero-name {
+    padding-left: 10px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .hero-art .art-orbit {
+    max-width: 90%;
+  }
+  .hero-art .orbit-two {
+    left: 0;
+  }
+}
+@media (max-width: 360px) {
+  .hero-art .orbit-one {
+    width: 235px;
+    height: 235px;
+  }
+  .initials > span {
+    right: -28px;
   }
 }

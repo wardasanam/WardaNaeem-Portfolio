@@ -1,7 +1,18 @@
+import process from "node:process";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { translations } from "../src/data/translations";
 import { projects } from "../src/data/projects";
+
+const pagesCanonical = "https://wardasanam.github.io/WardaNaeem-Portfolio/";
+const testCanonical = new URL(process.env.PORTFOLIO_SITE_URL || pagesCanonical)
+  .href;
+const themeIds = {
+  TikTok: "tiktok",
+  Instagram: "instagram",
+  Facebook: "facebook",
+  "X / Twitter": "twitter",
+};
 
 const errors = new WeakMap();
 test.beforeEach(async ({ page }) => {
@@ -71,12 +82,10 @@ for (const width of [1440, 1920, 1280, 768, 390, 360]) {
         await expect(
           article.getByRole("link", { name: t.source }),
         ).toHaveAttribute("href", project.source);
-        await expect(
-          article.getByRole("link", {
-            name: t.demo.replace(" ↗", ""),
-            exact: true,
-          }),
-        ).toHaveAttribute("href", project.demo);
+        const demo = article.getByRole("link", { name: t.demo, exact: true });
+        if (project.demo)
+          await expect(demo).toHaveAttribute("href", project.demo);
+        else await expect(demo).toHaveCount(0);
       }
       await expect(
         page.getByRole("button", { name: t.cv, exact: true }),
@@ -93,7 +102,7 @@ for (const width of [1440, 1920, 1280, 768, 390, 360]) {
       if ([1440, 390].includes(width)) {
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.screenshot({
-          path: `docs/screenshots/after-${width}-${lang}.png`,
+          path: `test-results/captures/after-${width}-${lang}.png`,
           fullPage: true,
         });
       }
@@ -106,13 +115,13 @@ for (const width of [1440, 1920, 1280, 768, 390, 360]) {
       await enterCreative(page, t);
       await expect(page.getByText(t.demoBanner, { exact: true })).toBeVisible();
       for (const theme of ["TikTok", "Instagram", "Facebook", "X / Twitter"]) {
-        await page.getByRole("button", { name: theme, exact: true }).click();
+        await selectTheme(page, theme);
         await expect(page.locator(".creative-post")).toHaveCount(4);
         await checkLayout(page);
         if (width === 1440 && lang === "en") {
           await page.evaluate(() => window.scrollTo(0, 0));
           await page.screenshot({
-            path: `docs/screenshots/creative-${theme.replaceAll(/[^a-z]/gi, "").toLowerCase()}.png`,
+            path: `test-results/captures/creative-${theme.replaceAll(/[^a-z]/gi, "").toLowerCase()}.png`,
           });
         }
       }
@@ -299,17 +308,10 @@ for (const lang of ["en", "de"]) {
       await page.goto(mode === "recruiter" ? "./" : "./?mode=creative");
       await language(page, lang);
       if (mode !== "recruiter")
-        await page
-          .getByRole("button", {
-            name: {
-              tiktok: "TikTok",
-              instagram: "Instagram",
-              facebook: "Facebook",
-              twitter: "X / Twitter",
-            }[mode],
-            exact: true,
-          })
-          .click();
+        await selectTheme(
+          page,
+          Object.keys(themeIds).find((label) => themeIds[label] === mode),
+        );
       const results = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();
@@ -318,33 +320,43 @@ for (const lang of ["en", "de"]) {
   }
 }
 
-test("GitHub Pages base, metadata, favicon and share image resolve", async ({
+test("@startup deployment base, metadata, favicon and share image resolve", async ({
   page,
   request,
+  baseURL,
 }) => {
   await page.goto("./");
   await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
     "href",
-    "https://wardasanam.github.io/WardaNaeem-Portfolio/",
+    new URL(baseURL).pathname === "/" ? testCanonical : pagesCanonical,
   );
   await expect(page).toHaveTitle(
-    "Warda Naeem — Frontend Developer | Cologne, Germany",
+    `Warda Naeem — ${translations.en.role} | ${translations.en.location}`,
   );
   for (const path of [
     "favicon.svg",
     "social-card.png",
     "sitemap.xml",
+    "robots.txt",
     ...projects.map((project) => project.image),
   ]) {
     const result = await request.get(path);
     expect(result.status()).toBe(200);
     expect(result.headers()["content-type"]).not.toContain("text/html");
   }
+  const canonical =
+    new URL(baseURL).pathname === "/" ? testCanonical : pagesCanonical;
+  expect(await (await request.get("robots.txt")).text()).toContain(
+    `Sitemap: ${canonical}sitemap.xml`,
+  );
+  expect(await (await request.get("sitemap.xml")).text()).toContain(
+    `<loc>${canonical}</loc>`,
+  );
   const srcs = await page
     .locator("script[src]")
     .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("src")));
   expect(
-    srcs.every((src) => src.startsWith("/WardaNaeem-Portfolio/assets/")),
+    srcs.every((src) => src.startsWith(`${new URL(baseURL).pathname}assets/`)),
   ).toBe(true);
   expect(
     JSON.parse(
@@ -385,7 +397,10 @@ test("Audio failure is reported without showing a false playing state", async ({
   await page
     .getByRole("button", { name: translations.en.audio, exact: true })
     .click();
-  await expect(page.getByRole("status")).toHaveText(translations.en.audioError);
+  await expect(page.getByText(translations.en.audioError)).toHaveAttribute(
+    "role",
+    "status",
+  );
   await expect(
     page.getByRole("button", { name: translations.en.audio, exact: true }),
   ).toHaveAttribute("aria-pressed", "false");
@@ -406,4 +421,180 @@ for (const lang of ["en", "de"]) {
       expect(results.violations).toEqual([]);
     });
   }
+}
+
+async function selectTheme(page, label) {
+  const button = page.getByRole("button", { name: label, exact: true });
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+  const theme = themeIds[label];
+  await expect(page.locator(`.creative-world.theme-${theme}`)).toBeVisible();
+  const post = page.locator(".creative-post").first();
+  const identity = {
+    tiktok: [".post-visual-label", "position", "absolute"],
+    instagram: [".post-visual", "background-image", /linear-gradient/],
+    facebook: [".post-actions", "border-top-width", "1px"],
+    twitter: [".post-visual", "border-top-left-radius", "12px"],
+  }[theme];
+  await expect(post.locator(identity[0])).toHaveCSS(identity[1], identity[2]);
+  await expect(post.getByRole("heading", { name: "TaskDrops" })).toBeVisible();
+}
+
+for (const [width, initial] of [
+  [1440, null],
+  [320, "invalid"],
+  [601, "de"],
+]) {
+  test(`@startup fresh production context ${width}px, storage ${initial}`, async ({
+    page,
+  }, info) => {
+    const issues = [];
+    const fonts = [];
+    page.on("dialog", (dialog) => {
+      issues.push(dialog.message());
+      void dialog.dismiss();
+    });
+    page.on("requestfailed", (request) => issues.push(request.url()));
+    page.on("response", (response) => {
+      if (response.status() >= 400) issues.push(response.url());
+      if (response.request().resourceType() === "font")
+        fonts.push(response.url());
+    });
+    await page.addInitScript((value) => {
+      if (value) localStorage.setItem("portfolio-language", value);
+      const Native = window.AudioContext;
+      window.startupAudio = 0;
+      if (Native)
+        window.AudioContext = class extends Native {
+          constructor(...args) {
+            super(...args);
+            window.startupAudio += 1;
+          }
+        };
+    }, initial);
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("./");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      translations[initial === "de" ? "de" : "en"].hero1,
+    );
+    await page.evaluate(() => document.fonts.ready);
+    expect(fonts.length).toBeGreaterThan(0);
+    expect(await page.evaluate(() => window.startupAudio)).toBe(0);
+    for (const lang of ["en", "de"]) {
+      await language(page, lang);
+      for (const size of [320, 321, 599, 600, 601, 602, 640, 641, width]) {
+        await page.setViewportSize({ width: size, height: 900 });
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBeLessThanOrEqual(size);
+      }
+    }
+    await page.screenshot({ path: info.outputPath("startup.png") });
+    await enterCreative(page, translations.de);
+    await checkLayout(page);
+    expect(issues).toEqual([]);
+  });
+}
+
+test("Creative activity persists across tabs and themes for a visit", async ({
+  page,
+}) => {
+  const t = translations.en;
+  await page.goto("./?mode=creative");
+  const post = page.locator(".creative-post").first();
+  await post.getByRole("button", { name: /Like · demo/ }).click();
+  await post.getByRole("button", { name: /Save · demo/ }).click();
+  await post.getByRole("button", { name: /Demo comment/ }).click();
+  await post.getByRole("textbox").fill("A shared comment");
+  await post.getByRole("button", { name: t.addComment }).click();
+  await selectTheme(page, "Instagram");
+  await page.getByRole("button", { name: t.grid }).click();
+  await expect(page.locator(".creative-feed")).toHaveClass(
+    /creative-feed-grid/,
+  );
+  await page.getByRole("button", { name: t.hub, exact: true }).click();
+  await page.getByRole("button", { name: t.feed, exact: true }).click();
+  await selectTheme(page, "X / Twitter");
+  await expect(
+    post.getByRole("button", { name: /Unlike · demo/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    post.getByRole("button", { name: /Unsave · demo/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await post.getByRole("button", { name: /Demo comment/ }).click();
+  await expect(post.getByText("A shared comment")).toBeVisible();
+  await page.reload();
+  await expect(
+    post.getByRole("button", { name: /Like · demo/ }),
+  ).toHaveAttribute("aria-pressed", "false");
+});
+
+test("unsafe external destinations are absent from both modes and the hub fits at 320px", async ({
+  page,
+}) => {
+  const t = translations.en;
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto("./");
+  const unsafe = page.locator(
+    'a[href*="wardasanam.github.io/TaskDrops"], a[href*="wardasanam.github.io/shoes-shop"]',
+  );
+  await expect(unsafe).toHaveCount(0);
+  await enterCreative(page, t);
+  await expect(unsafe).toHaveCount(0);
+  await page.getByRole("button", { name: t.hub, exact: true }).click();
+  for (let turn = 0; turn < 2; turn++) {
+    if (turn) {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.getByRole("button", { name: t.rotate }).click();
+    }
+    for (const link of await page.locator(".orbit-project").all()) {
+      await link.focus();
+      expect(
+        await link.evaluate((element) => {
+          const card = element.getBoundingClientRect();
+          const hub = element.closest(".project-hub").getBoundingClientRect();
+          return card.left >= hub.left + 4 && card.right <= hub.right - 4;
+        }),
+      ).toBe(true);
+    }
+  }
+  await expect(unsafe).toHaveCount(0);
+});
+
+for (const label of Object.keys(themeIds)) {
+  test(`Drawing and sticker accessibility in ${label}`, async ({ page }) => {
+    const t = translations.de;
+    await page.goto("./?mode=creative");
+    await language(page, "de");
+    await selectTheme(page, label);
+    await page.getByRole("button", { name: t.stickers, exact: true }).click();
+    await expect(page.getByRole("status")).toHaveText(t.stickerStatus(1));
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    await page
+      .getByRole("button", { name: t.removeStickers, exact: true })
+      .click();
+    await expect(page.getByRole("status")).toHaveText(t.stickerStatus(0));
+    await page.getByRole("button", { name: t.graffiti, exact: true }).click();
+    const dialog = page.getByRole("dialog");
+    const eraser = dialog.getByRole("button", { name: t.eraser, exact: true });
+    await eraser.click();
+    await expect(eraser).toHaveAttribute("aria-pressed", "true");
+    const ratio = await eraser.evaluate((element) => {
+      const cc = getComputedStyle(element);
+      const bg = cc.backgroundColor;
+      const luminance = (color) =>
+        color
+          .match(/\d+/g)
+          .slice(0, 3)
+          .map(Number)
+          .map((n) => n / 255)
+          .map((n) => (n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4))
+          .reduce((sum, n, i) => sum + n * [0.2126, 0.7152, 0.0722][i], 0);
+      return (luminance(cc.color) + 0.05) / (luminance(bg) + 0.05);
+    });
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
+    expect(
+      (await new AxeBuilder({ page }).include("dialog").analyze()).violations,
+    ).toEqual([]);
+  });
 }

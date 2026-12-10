@@ -105,7 +105,7 @@ export default function RecruiterView({ lang, t, setMode }) {
       >
         <div className="section-shell about-grid">
           <div className="about-portrait" aria-hidden="true">
-            <span className="portrait-label">THE PERSON BEHIND THE PIXELS</span>
+            <span className="portrait-label">{t.portraitLabel}</span>
             <div className="initials">
               wn<span>✳</span>
             </div>
@@ -160,6 +160,12 @@ export default function RecruiterView({ lang, t, setMode }) {
             },
             {
               icon: GraduationCap,
+              title: t.masters,
+              org: t.universityOrg,
+              desc: t.mastersDate,
+            },
+            {
+              icon: GraduationCap,
               title: t.degree,
               org: t.subject,
               desc: t.degreeDesc,
@@ -178,7 +184,8 @@ export default function RecruiterView({ lang, t, setMode }) {
           ))}
           <div className="language-info">
             <b>{t.languages}</b>
-            <span>{t.english}</span>
+            <span lang={lang}>{t.english}</span>
+            <span>{t.german}</span>
           </div>
         </div>
       </section>
@@ -198,14 +205,12 @@ export default function RecruiterView({ lang, t, setMode }) {
         <div className="creative-decoration" aria-hidden="true">
           <span>✳</span>
           <div>
-            creative
+            {t.artCreative}
             <br />
-            <i>by nature.</i>
+            <i>{t.artNature}</i>
             <ArrowUpRight size={35} />
           </div>
-          <span className="decoration-label">
-            SAME DEVELOPER. DIFFERENT ENERGY.
-          </span>
+          <span className="decoration-label">{t.creativeTag}</span>
         </div>
       </section>
       <section

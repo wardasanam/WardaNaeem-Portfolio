@@ -662,7 +662,8 @@
   padding: 20px;
 }
 .theme-twitter .post-visual-label {
-  display: none;
+  display: block;
+  padding-bottom: 0;
 }
 .theme-tiktok .post-visual {
   background: #23202e;
@@ -881,5 +882,30 @@
   }
   .creative-footer {
     font-size: 8px;
+  }
+}
+
+.graffiti-dialog {
+  --c-fg: #f1e8fa;
+  --c-line: #51425e;
+  --c-accent: #d3b5fc;
+}
+.graffiti-dialog .creative-button[aria-pressed="true"] {
+  background: var(--c-line);
+}
+.grid-toggle {
+  margin-bottom: 1rem;
+}
+.creative-feed-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+}
+@media (max-width: 380px) {
+  .orbit-project {
+    transform: translate3d(calc(var(--x) * 0.63), var(--y), var(--depth));
+  }
+  .hub-ring {
+    width: 200px;
+    height: 200px;
+    margin: -100px;
   }
 }

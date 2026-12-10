@@ -24,6 +24,8 @@ const themes = [
 ];
 
 export default function CreativeView({ lang, t, onReady }) {
+  const [activity, setActivity] = useState({});
+  const [grid, setGrid] = useState(false);
   const [theme, setTheme] = useState("tiktok");
   const [tab, setTab] = useState("feed");
   const [following, setFollowing] = useState(false);
@@ -32,7 +34,7 @@ export default function CreativeView({ lang, t, onReady }) {
       <main id="main-content" tabIndex={-1}>
         <div className="creative-top">
           <div>
-            <p className="creative-eyebrow">WARDA / THE OTHER SIDE</p>
+            <p className="creative-eyebrow">{t.creativeEyebrow}</p>
             <h1>{t.playground}</h1>
           </div>
           <div className="theme-switch" role="group" aria-label={t.themeLabel}>
@@ -110,12 +112,30 @@ export default function CreativeView({ lang, t, onReady }) {
                 </button>
               ))}
             </div>
+            {tab === "feed" && theme === "instagram" && (
+              <button
+                className="creative-button grid-toggle"
+                aria-pressed={grid}
+                onClick={() => setGrid((value) => !value)}
+              >
+                {t.grid}
+              </button>
+            )}
             {tab === "feed" && (
-              <div className="creative-feed" key={theme}>
+              <div
+                className={`creative-feed ${theme === "instagram" && grid ? "creative-feed-grid" : ""}`}
+              >
                 {projects.map((project) => (
                   <CreativePost
                     key={project.id}
                     {...{ project, lang, t, theme }}
+                    activity={activity[project.id]}
+                    updateActivity={(changes) =>
+                      setActivity((previous) => ({
+                        ...previous,
+                        [project.id]: { ...previous[project.id], ...changes },
+                      }))
+                    }
                   />
                 ))}
               </div>

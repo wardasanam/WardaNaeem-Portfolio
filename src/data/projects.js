@@ -13,7 +13,6 @@ export const projects = [
     image: "projects/taskdrops.jpg",
     stack: ["React", "Framer Motion", "CSS"],
     source: `${base}TaskDrops`,
-    demo: "https://wardasanam.github.io/TaskDrops/",
     en: {
       summary: "A task manager that makes progress feel tangible.",
       problem:
@@ -75,7 +74,6 @@ export const projects = [
     image: "projects/shoes.jpg",
     stack: ["React", "JavaScript", "Tailwind CSS"],
     source: `${base}shoes-shop`,
-    demo: "https://wardasanam.github.io/shoes-shop/",
     en: {
       summary: "A bold storefront with a complete browsing-to-cart flow.",
       problem:

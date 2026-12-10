@@ -6,7 +6,7 @@ Repository: https://github.com/wardasanam/WardaNaeem-Portfolio
 
 ## Run locally
 
-Requires Node.js 22.12+ (or a compatible newer release) and npm.
+Use Node.js 22.19+ on the 22.x line, or Node.js 24+. CI uses Node.js 24.
 
 ```sh
 git clone https://github.com/wardasanam/WardaNaeem-Portfolio.git
@@ -16,12 +16,12 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173/WardaNaeem-Portfolio/`. Creative Mode also has a direct URL: `http://localhost:5173/WardaNaeem-Portfolio/?mode=creative`. Language choice is stored locally when browser storage is available.
+Open `http://127.0.0.1:5173/`. Creative Mode also has a direct URL: `http://127.0.0.1:5173/?mode=creative`. Language choice is stored locally when browser storage is available.
 
 ```sh
 npm run lint       # Zero warnings allowed
 npm run build      # Production assets in dist/
-npm run preview    # Production preview, same port and repository subdirectory
+npm run preview    # Root production preview on port 5173
 npm test           # Chromium regression suite against production, port 4173
 npm run test:report
 npm run measure:performance  # Local Lighthouse reports; build first
@@ -41,7 +41,7 @@ If the environment cannot write npm's default cache, use `npm ci --cache /tmp/wa
 - `src/hooks/useAmbientSound.js`: actual browser-generated ambient audio; context closes on stop, hiding the page, or unmount.
 - `src/utils/browser.js`: optional storage and Vite-base-aware asset paths.
 - `src/styles/`: separate professional and creative styles, responsive layouts, and reduced-motion support.
-- `public/`: locally served project screenshots, favicon, share card, sitemap, and robots file.
+- `public/`: locally served project screenshots, favicon, and share card. Vite generates sitemap and robots files.
 - `tests/`: production browser regression and axe accessibility checks.
 - `docs/`: implementation handoff, project verification evidence, measured results, and before/after screenshots.
 
@@ -64,21 +64,28 @@ export const approvedCvs = {
 ```
 
 3. Leave any unapproved language as `null`. Its button remains disabled with an explanation.
-4. Update the disabled-CV browser assertion to expect a download for each configured language. Build and verify each PDF under `/WardaNaeem-Portfolio/cv/` before publishing.
+4. Update the disabled-CV browser assertion to expect a download for each configured language. Build and verify each PDF under `/cv/` at root and `/WardaNaeem-Portfolio/cv/` on Pages before publishing.
 
 ## Content and evidence
 
-Only confirmed experience categories and the confirmed bachelor's qualification are public. Employment dates, a current master's status, freelance history, total years, German proficiency, and quantified achievements are omitted pending confirmation. Tools demonstrated in these repositories are separated from core professional skills. Four featured projects are personal prototypes, not commercial client work.
+The applicant profile includes the ongoing computer science master’s programme at JMU Würzburg since September 2022, German A1, English professional working proficiency, and Zelantic in Würzburg. Zelantic dates remain disputed and are omitted. The skills section separates CV-reported CMS work from tools demonstrated in projects. Four featured projects are personal prototypes. TaskDrops and Shoes Shop link only to source.
 
-See [the full handoff](docs/HANDOFF.md), [visual evidence](docs/SCREENSHOTS.md), and [project verification](docs/PROJECT-VERIFICATION.md) for all 14 original projects, exact source blob evidence, local checks, and the live-demo network limitation. Source-derived screenshots are genuine local renders; they do not prove a live deployment is healthy.
+Creative reactions, bookmarks, and submitted comments survive theme and tab navigation during one Creative Mode visit. Closing the visit by returning to Professional Mode, reloading, or closing the page clears them. There is no storage or submission.
 
-## Deployment — requires separate owner approval
+See [correction register](docs/INDEPENDENT-REVIEW-CORRECTIONS.md), [visual evidence](docs/SCREENSHOTS.md), and [project verification](docs/PROJECT-VERIFICATION.md).
 
-This work does **not** deploy. The package deliberately has no automatic deploy command. `vite.config.js` sets `base: '/WardaNaeem-Portfolio/'`; keep that for this repository's GitHub Pages URL.
+## Hosting and rollback
 
-After independent review and explicit approval, merge the PR through the normal repository process, run `npm ci`, `npm run lint`, `npm run build`, and `npm test` on the approved revision. Publish only the resulting `dist/` through the owner's chosen GitHub Pages workflow. Confirm Pages settings and artifact permissions first; this branch adds no deployment workflow. The site should be served at `https://wardasanam.github.io/WardaNaeem-Portfolio/`.
+| Build | Command | Preview | Served path |
+| --- | --- | --- | --- |
+| Root, including Vercel | `PORTFOLIO_SITE_URL=https://your-domain.example npm run build` | `npm run preview` | `/` |
+| GitHub Pages | `npm run build:pages` | `npm run preview:pages` | `/WardaNaeem-Portfolio/` |
 
-To roll back after an approved deployment, redeploy the last known-good Pages artifact or revert the approved merge with a new revert commit and publish the resulting reviewed build. Do not force-push `main`. For the pre-V2 source, use commit `470cada2272fa7816de0f1098d02dd4d50ca68b8`; its prior Pages build may require the old deployment configuration.
+Both builds output `dist/`. Build for the chosen target immediately before publishing its artifact. Root production metadata uses `PORTFOLIO_SITE_URL` first, then Vercel’s `VERCEL_PROJECT_PRODUCTION_URL` if available. Local builds without either variable use the existing Pages canonical. Set the approved origin explicitly for a custom root domain. Root hosts serve `/robots.txt` pointing to their absolute sitemap URL. GitHub Pages crawlers look for robots rules at the domain root, which a project subdirectory cannot control. Submit the project sitemap via a verified Search Console property for the Pages site or project URL prefix.
+
+Development and preview bind to loopback by default. For the authorized Cloud preview on 5173, opt in with `npm run preview -- --host 0.0.0.0` (or `preview:pages` for the Pages build). Leave the host flag off on ordinary local machines. For root checks run `npm run build && npm run test:server && npm test`; for Pages run `npm run build:pages && npm run test:pages`. To measure the Pages build pass `-- --pages` to `npm run measure:performance`.
+
+After separate owner approval, publish the reviewed target’s `dist/` through the selected hosting workflow. For Pages rollback, prefer redeploying the verified artifact from `47f0be0c9c65e0e92e1a1fd3f92c76ea34666919` without rebuilding. To reconstruct the original source release, check out `470cada2272fa7816de0f1098d02dd4d50ca68b8` in an isolated directory and run `npm ci` and `npm run build -- --base /WardaNaeem-Portfolio/`. To validate either option locally, place its artifact in a temporary server’s `WardaNaeem-Portfolio/` directory, serve the parent on loopback, and verify the legacy UI and language switch. Both options were validated this way. Production rollback requires owner approval.
 
 ## Assets and licensing
 

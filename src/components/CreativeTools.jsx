@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Headphones, Pause, Pencil, Play, Smile, Sparkles } from "lucide-react";
 import useAmbientSound from "../hooks/useAmbientSound";
 import GraffitiCanvas from "./GraffitiCanvas";
@@ -7,6 +7,7 @@ export default function CreativeTools({ t }) {
   const { playing, failed, toggle } = useAmbientSound();
   const [graffiti, setGraffiti] = useState(false);
   const [petFed, setPetFed] = useState(false);
+  const stickerButton = useRef(null);
   const [stickers, setStickers] = useState(0);
   return (
     <aside className="creative-tools" aria-label={t.explore}>
@@ -37,15 +38,19 @@ export default function CreativeTools({ t }) {
       </button>
       <button
         className="creative-button"
+        ref={stickerButton}
         onClick={() => setStickers((value) => Math.min(value + 1, 6))}
         disabled={stickers === 6}
       >
         <Sparkles size={15} aria-hidden="true" />
         {t.stickers}
       </button>
+      <p className="sr-only" role="status">
+        {t.stickerStatus(stickers)}
+      </p>
       {stickers > 0 && (
         <>
-          <div className="sticker-board" aria-label={`${stickers} ✳`}>
+          <div className="sticker-board" aria-hidden="true">
             {Array.from({ length: stickers }, (_, index) => (
               <span
                 key={index}
@@ -56,7 +61,13 @@ export default function CreativeTools({ t }) {
               </span>
             ))}
           </div>
-          <button className="creative-button" onClick={() => setStickers(0)}>
+          <button
+            className="creative-button"
+            onClick={() => {
+              setStickers(0);
+              stickerButton.current.focus();
+            }}
+          >
             {t.removeStickers}
           </button>
         </>
