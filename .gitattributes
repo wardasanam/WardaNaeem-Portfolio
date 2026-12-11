@@ -1,0 +1,2 @@
+# Keep generated evidence available without obscuring the source review.
+docs/performance/*.html linguist-generated=true

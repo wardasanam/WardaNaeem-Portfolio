@@ -1,0 +1,39 @@
+name: Portfolio quality
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:server
+      - run: npm test
+      - run: npm run build:pages
+      - name: Verify Pages tests preserve earlier artifacts
+        run: |
+          mkdir -p test-results/lighthouse
+          touch test-results/lighthouse/isolation-probe
+          sha256sum test-results/root/results.json test-results/root/html/index.html test-results/lighthouse/isolation-probe > "$RUNNER_TEMP/portfolio-artifacts.sha"
+          npm run test:pages
+          sha256sum --check "$RUNNER_TEMP/portfolio-artifacts.sha"
+          test -s test-results/pages/results.json
+          test -s test-results/pages/html/index.html
+          rm test-results/lighthouse/isolation-probe
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: browser-results
+          path: test-results/
+          retention-days: 7
