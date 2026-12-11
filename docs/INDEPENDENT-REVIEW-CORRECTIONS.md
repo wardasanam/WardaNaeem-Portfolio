@@ -31,3 +31,15 @@ The owner’s popup could not be captured. Chromium returned `net::ERR_TUNNEL_CO
 Firefox and WebKit were unavailable locally. Both Playwright installation attempts failed with HTTP 403 `Domain forbidden`. Chromium provided the local two-target validation. The owner should supply the original warning details if the published site continues showing it. Remaining owner inputs are approved CV PDFs, the disputed Zelantic dates, and a decision on section reordering.
 
 The corrected root build scored 100 for performance, accessibility, best practices and SEO in both local Lighthouse profiles. LCP was 0.8 s mobile and 0.2 s desktop. See the [mobile](performance/corrections/mobile-summary.json) and [desktop](performance/corrections/desktop-summary.json) reports.
+
+## Final targeted regression pass
+
+| Follow-up | Correction and evidence |
+| --- | --- |
+| Sticker focus | Add stays in the keyboard order at the six-sticker cap and announces its unavailable state. Clear restores focus after React commits the enabled state. The four-theme test reaches the cap with Enter, tabs to Clear and verifies actual focus after clearing. |
+| Drawing contrast | A checkmark and contrasting fill distinguish selection from hover. The canvas border and focus outline contrast with surrounding colors. The four-theme test reads the rendered colors, checks text at 4.5:1 and non-text indicators at 3:1, and runs axe. |
+| Lighthouse identity | The harness rebuilds committed HEAD using the archived source and locked dependencies. It records SHA-256 for the independent build and verifies every served file before and after measurement. Substitution tests change JavaScript or CSS while keeping HTML intact. Server tests also cover the port and cleanup. Performance evidence is in the manifest and reports under `test-results/lighthouse/`. |
+| Artifact isolation | Root, Pages, and Lighthouse have separate directories. CI checks the root reports and a Lighthouse directory probe after Pages tests. |
+| Session copy | Both languages explain that bookmarks and comments are scoped to one Creative Mode visit. The wording test also verifies that leaving and reopening Creative Mode resets the bookmark. |
+
+The owner-reported popup remains unidentified. The Vercel status check confirms an integration, but its Git settings were inaccessible, so the production trigger on a main merge is unknown. The authenticated preview remains outside local verification. Section reordering, approved CV PDFs, and disputed career details remain deferred.

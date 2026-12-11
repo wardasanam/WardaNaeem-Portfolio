@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Headphones, Pause, Pencil, Play, Smile, Sparkles } from "lucide-react";
 import useAmbientSound from "../hooks/useAmbientSound";
 import GraffitiCanvas from "./GraffitiCanvas";
@@ -8,7 +8,14 @@ export default function CreativeTools({ t }) {
   const [graffiti, setGraffiti] = useState(false);
   const [petFed, setPetFed] = useState(false);
   const stickerButton = useRef(null);
+  const restoreStickerFocus = useRef(false);
   const [stickers, setStickers] = useState(0);
+  useLayoutEffect(() => {
+    if (stickers === 0 && restoreStickerFocus.current) {
+      restoreStickerFocus.current = false;
+      stickerButton.current.focus();
+    }
+  }, [stickers]);
   return (
     <aside className="creative-tools" aria-label={t.explore}>
       <div className="tools-heading">
@@ -40,7 +47,7 @@ export default function CreativeTools({ t }) {
         className="creative-button"
         ref={stickerButton}
         onClick={() => setStickers((value) => Math.min(value + 1, 6))}
-        disabled={stickers === 6}
+        aria-disabled={stickers === 6}
       >
         <Sparkles size={15} aria-hidden="true" />
         {t.stickers}
@@ -64,8 +71,8 @@ export default function CreativeTools({ t }) {
           <button
             className="creative-button"
             onClick={() => {
+              restoreStickerFocus.current = true;
               setStickers(0);
-              stickerButton.current.focus();
             }}
           >
             {t.removeStickers}

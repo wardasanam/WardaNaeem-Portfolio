@@ -3,18 +3,20 @@ import process from "node:process";
 import { existsSync } from "node:fs";
 
 const pages = process.env.PORTFOLIO_TEST_TARGET === "pages";
+const artifacts = `test-results/${pages ? "pages" : "root"}`;
 const baseURL = `http://127.0.0.1:4173${pages ? "/WardaNaeem-Portfolio/" : "/"}`;
 const engine = process.env.PORTFOLIO_TEST_BROWSER || "chromium";
 
 export default defineConfig({
+  outputDir: `${artifacts}/captures`,
   testDir: "./tests",
   fullyParallel: true,
   workers: 3,
   timeout: 45000,
   reporter: [
     ["list"],
-    ["html", { open: "never" }],
-    ["json", { outputFile: "test-results/results.json" }],
+    ["html", { open: "never", outputFolder: `${artifacts}/html` }],
+    ["json", { outputFile: `${artifacts}/results.json` }],
   ],
   use: {
     baseURL,

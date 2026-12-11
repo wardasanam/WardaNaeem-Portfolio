@@ -10,7 +10,7 @@
     "lint": "eslint . --max-warnings 0",
     "preview": "vite preview",
     "test": "playwright test",
-    "test:report": "playwright show-report",
+    "test:report": "playwright show-report test-results/root/html",
     "measure:performance": "node scripts/measure-performance.mjs",
     "build:pages": "vite build --mode pages",
     "preview:pages": "vite preview --mode pages",

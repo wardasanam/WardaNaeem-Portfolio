@@ -114,10 +114,10 @@ export const translations = {
     save: "Save · demo",
     unsave: "Unsave · demo",
     localReaction: "Your demo reaction",
-    localSave: "Saved in this session",
+    localSave: "Saved until you leave Creative Mode or reload",
     commentLabel: "Demo comment",
     addComment: "Add locally",
-    commentsNote: "Comments stay in this session and are never sent.",
+    commentsNote: "Comments disappear when you leave Creative Mode or reload. They are never sent.",
     developerIntro:
       "A look behind the interface. This is the actual shared project data, with no simulated system access.",
     hubIntro:
@@ -257,11 +257,11 @@ export const translations = {
     save: "Speichern · Demo",
     unsave: "Nicht mehr speichern · Demo",
     localReaction: "Deine Demo-Reaktion",
-    localSave: "Für diese Sitzung gespeichert",
+    localSave: "Gespeichert bis zum Verlassen des Kreativmodus oder Neuladen der Seite",
     commentLabel: "Demo-Kommentar",
     addComment: "Lokal hinzufügen",
     commentsNote:
-      "Kommentare bleiben in dieser Sitzung und werden nie versendet.",
+      "Kommentare verschwinden, wenn du den Kreativmodus verlässt oder die Seite neu lädst. Sie werden nie versendet.",
     developerIntro:
       "Ein Blick hinter die Oberfläche: die tatsächlichen gemeinsamen Projektdaten, ohne simulierten Systemzugriff.",
     hubIntro:

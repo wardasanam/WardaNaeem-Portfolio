@@ -1,3 +1,4 @@
+import { buildForMeasurement } from "./measurement-build.mjs";
 import { startMeasurementPreview } from "./measurement-preview.mjs";
 import { mkdirSync, writeFileSync } from "node:fs";
 import process from "node:process";
@@ -5,18 +6,23 @@ import lighthouse from "lighthouse";
 import desktopConfig from "lighthouse/core/config/desktop-config.js";
 import { launch } from "chrome-launcher";
 
-const server = await startMeasurementPreview({
-  mode: process.argv.includes("--pages") ? "pages" : "production",
-});
+const mode = process.argv.includes("--pages") ? "pages" : "production";
+const build = await buildForMeasurement(mode);
+const output = `test-results/lighthouse/${mode}`;
+let server;
 let chrome;
 try {
+  server = await startMeasurementPreview({ mode, ...build });
   const { url } = server;
   chrome = await launch({
     chromePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
     chromeFlags: ["--headless", "--no-sandbox", "--disable-dev-shm-usage"],
   });
-  mkdirSync("test-results/performance", { recursive: true });
-  mkdirSync("test-results", { recursive: true });
+  mkdirSync(output, { recursive: true });
+  writeFileSync(
+    `${output}/manifest.json`,
+    JSON.stringify(build.manifest, null, 2),
+  );
   for (const [mode, config] of [
     ["mobile", undefined],
     ["desktop", desktopConfig],
@@ -36,14 +42,16 @@ try {
       },
       config,
     );
+    await server.verify();
     if (result.lhr.runtimeError)
       throw new Error(result.lhr.runtimeError.message);
     writeFileSync(
-      `test-results/performance/lighthouse-${mode}.html`,
+      `${output}/lighthouse-${mode}.html`,
       result.report[0].replace(/[ \t]+$/gm, ""),
     );
-    writeFileSync(`test-results/lighthouse-${mode}.json`, result.report[1]);
+    writeFileSync(`${output}/lighthouse-${mode}.json`, result.report[1]);
     const summary = {
+      commit: build.manifest.commit,
       measuredAt: result.lhr.fetchTime,
       lighthouseVersion: result.lhr.lighthouseVersion,
       browser: result.lhr.environment.hostUserAgent,
@@ -76,7 +84,7 @@ try {
         "One lab run per mode against the local production build. Not a field measurement or deployed GitHub Pages result.",
     };
     writeFileSync(
-      `test-results/performance/${mode}-summary.json`,
+      `${output}/${mode}-summary.json`,
       JSON.stringify(summary, null, 2) + "\n",
     );
     process.stdout.write(JSON.stringify(summary) + "\n");
@@ -85,6 +93,10 @@ try {
   try {
     if (chrome) await chrome.kill();
   } finally {
-    await server.close();
+    try {
+      await server?.close();
+    } finally {
+      await build.cleanup();
+    }
   }
 }

@@ -102,7 +102,7 @@ for (const width of [1440, 1920, 1280, 768, 390, 360]) {
       if ([1440, 390].includes(width)) {
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.screenshot({
-          path: `test-results/captures/after-${width}-${lang}.png`,
+          path: test.info().outputPath(`after-${width}-${lang}.png`),
           fullPage: true,
         });
       }
@@ -121,7 +121,7 @@ for (const width of [1440, 1920, 1280, 768, 390, 360]) {
         if (width === 1440 && lang === "en") {
           await page.evaluate(() => window.scrollTo(0, 0));
           await page.screenshot({
-            path: `test-results/captures/creative-${theme.replaceAll(/[^a-z]/gi, "").toLowerCase()}.png`,
+            path: test.info().outputPath(`creative-${themeIds[theme]}.png`),
           });
         }
       }
@@ -567,21 +567,42 @@ for (const label of Object.keys(themeIds)) {
     await page.goto("./?mode=creative");
     await language(page, "de");
     await selectTheme(page, label);
-    await page.getByRole("button", { name: t.stickers, exact: true }).click();
-    await expect(page.getByRole("status")).toHaveText(t.stickerStatus(1));
+    const add = page.getByRole("button", { name: t.stickers, exact: true });
+    const clear = page.getByRole("button", {
+      name: t.removeStickers,
+      exact: true,
+    });
+    await add.focus();
+    for (let count = 0; count < 7; count += 1)
+      await page.keyboard.press("Enter");
+    await expect(add).toHaveAttribute("aria-disabled", "true");
+    await expect(add).toBeFocused();
+    await expect(page.getByRole("status")).toHaveText(t.stickerStatus(6));
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-    await page
-      .getByRole("button", { name: t.removeStickers, exact: true })
-      .click();
+    await page.keyboard.press("Tab");
+    await expect(clear).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(add).toBeFocused();
+    await expect(add).toBeEnabled();
     await expect(page.getByRole("status")).toHaveText(t.stickerStatus(0));
     await page.getByRole("button", { name: t.graffiti, exact: true }).click();
     const dialog = page.getByRole("dialog");
     const eraser = dialog.getByRole("button", { name: t.eraser, exact: true });
+    await eraser.hover();
+    const hover = await eraser.evaluate(
+      (element) => getComputedStyle(element).backgroundColor,
+    );
     await eraser.click();
     await expect(eraser).toHaveAttribute("aria-pressed", "true");
-    const ratio = await eraser.evaluate((element) => {
-      const cc = getComputedStyle(element);
-      const bg = cc.backgroundColor;
+    await expect(eraser.locator("svg")).toBeVisible();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    await expect(eraser).toBeFocused();
+    const ratios = await eraser.evaluate((element, hoverColor) => {
+      const button = getComputedStyle(element);
+      const dialog = element.closest("dialog");
+      const surrounding = getComputedStyle(dialog).backgroundColor;
+      const canvas = getComputedStyle(dialog.querySelector("canvas"));
       const luminance = (color) =>
         color
           .match(/\d+/g)
@@ -590,11 +611,62 @@ for (const label of Object.keys(themeIds)) {
           .map((n) => n / 255)
           .map((n) => (n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4))
           .reduce((sum, n, i) => sum + n * [0.2126, 0.7152, 0.0722][i], 0);
-      return (luminance(cc.color) + 0.05) / (luminance(bg) + 0.05);
-    });
-    expect(ratio).toBeGreaterThanOrEqual(4.5);
+      const contrast = (a, b) => {
+        const values = [luminance(a), luminance(b)].sort((x, y) => y - x);
+        return (values[0] + 0.05) / (values[1] + 0.05);
+      };
+      return {
+        hoverToSelected: contrast(hoverColor, button.backgroundColor),
+        text: contrast(button.color, button.backgroundColor),
+        boundary: Math.min(
+          contrast(canvas.borderTopColor, surrounding),
+          contrast(canvas.borderTopColor, canvas.backgroundColor),
+        ),
+        focus:
+          button.outlineStyle === "solid"
+            ? contrast(button.outlineColor, surrounding)
+            : 0,
+      };
+    }, hover);
+    expect(ratios.text).toBeGreaterThanOrEqual(4.5);
+    for (const ratio of [
+      ratios.hoverToSelected,
+      ratios.boundary,
+      ratios.focus,
+    ]) {
+      expect(ratio).toBeGreaterThanOrEqual(3);
+    }
     expect(
       (await new AxeBuilder({ page }).include("dialog").analyze()).violations,
     ).toEqual([]);
+  });
+}
+
+for (const [lang, wording] of Object.entries({
+  en: [
+    "Saved until you leave Creative Mode or reload",
+    "Comments disappear when you leave Creative Mode or reload.",
+  ],
+  de: [
+    "Gespeichert bis zum Verlassen des Kreativmodus oder Neuladen der Seite",
+    "Kommentare verschwinden, wenn du den Kreativmodus verlässt oder die Seite neu lädst.",
+  ],
+})) {
+  test(`Creative visit lifetime is explained in ${lang}`, async ({ page }) => {
+    const t = translations[lang];
+    await page.goto("./?mode=creative");
+    await language(page, lang);
+    const post = page.locator(".creative-post").first();
+    await post.getByRole("button", { name: `${t.save}: TaskDrops` }).click();
+    await post
+      .getByRole("button", { name: `${t.commentLabel}: TaskDrops` })
+      .click();
+    await expect(post.getByText(wording[0], { exact: true })).toBeVisible();
+    await expect(post.getByText(wording[1], { exact: false })).toBeVisible();
+    await page.getByRole("button", { name: t.recruiter, exact: true }).click();
+    await enterCreative(page, t);
+    await expect(
+      post.getByRole("button", { name: `${t.save}: TaskDrops` }),
+    ).toHaveAttribute("aria-pressed", "false");
   });
 }

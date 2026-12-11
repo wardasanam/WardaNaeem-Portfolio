@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { Check, X } from "lucide-react";
 
 export default function GraffitiCanvas({ t, onClose }) {
   const dialog = useRef(null);
@@ -125,6 +125,7 @@ export default function GraffitiCanvas({ t, onClose }) {
           aria-pressed={erasing}
           onClick={() => setErasing((value) => !value)}
         >
+          {erasing && <Check size={15} aria-hidden="true" />}
           {t.eraser}
         </button>
         <span aria-live="polite">{t.stampStatus(stars)}</span>

@@ -24,7 +24,7 @@ npm run build      # Production assets in dist/
 npm run preview    # Root production preview on port 5173
 npm test           # Chromium regression suite against production, port 4173
 npm run test:report
-npm run measure:performance  # Local Lighthouse reports; build first
+npm run measure:performance  # Build committed HEAD and run local Lighthouse
 ```
 
 Stop the development server before starting the production preview on port 5173. For tests, Chromium defaults to `/usr/bin/chromium`; set `CHROMIUM_PATH` to an installed Chromium/Chrome executable on another machine. The tests use headless Chromium and do not require a login or external service. When system Chromium is unavailable, the configuration uses Playwright’s browser; install it with `npx playwright install chromium`.
@@ -83,7 +83,7 @@ See [correction register](docs/INDEPENDENT-REVIEW-CORRECTIONS.md), [visual evide
 
 Both builds output `dist/`. Build for the chosen target immediately before publishing its artifact. Root production metadata uses `PORTFOLIO_SITE_URL` first, then Vercel’s `VERCEL_PROJECT_PRODUCTION_URL` if available. Local builds without either variable use the existing Pages canonical. Set the approved origin explicitly for a custom root domain. Root hosts serve `/robots.txt` pointing to their absolute sitemap URL. GitHub Pages crawlers look for robots rules at the domain root, which a project subdirectory cannot control. Submit the project sitemap via a verified Search Console property for the Pages site or project URL prefix.
 
-Development and preview bind to loopback by default. For the authorized Cloud preview on 5173, opt in with `npm run preview -- --host 0.0.0.0` (or `preview:pages` for the Pages build). Leave the host flag off on ordinary local machines. For root checks run `npm run build && npm run test:server && npm test`; for Pages run `npm run build:pages && npm run test:pages`. To measure the Pages build pass `-- --pages` to `npm run measure:performance`.
+Development and preview bind to loopback by default. For the authorized Cloud preview on 5173, opt in with `npm run preview -- --host 0.0.0.0` (or `preview:pages` for the Pages build). Leave the host flag off on ordinary local machines. For root checks run `npm run build && npm run test:server && npm test`; for Pages run `npm run build:pages && npm run test:pages`. To measure Pages pass `-- --pages` to `npm run measure:performance`. Measurement builds committed HEAD in a temporary directory with `npm ci`, records its SHA-256 manifest, then verifies the separately served copy before and after each run. Commit source changes before measuring. Browser outputs use `test-results/root/` or `test-results/pages/`. Lighthouse outputs and the commit-bound manifest use `test-results/lighthouse/`.
 
 After separate owner approval, publish the reviewed target’s `dist/` through the selected hosting workflow. For Pages rollback, prefer redeploying the verified artifact from `47f0be0c9c65e0e92e1a1fd3f92c76ea34666919` without rebuilding. To reconstruct the original source release, check out `470cada2272fa7816de0f1098d02dd4d50ca68b8` in an isolated directory and run `npm ci` and `npm run build -- --base /WardaNaeem-Portfolio/`. To validate either option locally, place its artifact in a temporary server’s `WardaNaeem-Portfolio/` directory, serve the parent on loopback, and verify the legacy UI and language switch. Both options were validated this way. Production rollback requires owner approval.
 

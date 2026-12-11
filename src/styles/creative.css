@@ -565,7 +565,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 2/1;
-  border: 1px solid #43334d;
+  border: 1px solid #9d89b0;
   border-radius: 10px;
   touch-action: none;
 }
@@ -891,7 +891,16 @@
   --c-accent: #d3b5fc;
 }
 .graffiti-dialog .creative-button[aria-pressed="true"] {
-  background: var(--c-line);
+  background: #d3b5fc;
+  color: #21162c;
+}
+.creative-world .graffiti-dialog .creative-button[aria-pressed="true"]:focus-visible,
+.creative-world .graffiti-dialog .creative-button:focus-visible {
+  outline: 2px solid #f1e8fa;
+  outline-offset: 3px;
+}
+.creative-tools .creative-button[aria-disabled="true"] {
+  cursor: not-allowed;
 }
 .grid-toggle {
   margin-bottom: 1rem;
