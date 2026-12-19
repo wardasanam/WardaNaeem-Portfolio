@@ -3,7 +3,7 @@ const projects = [
   {title:'BloomCraft',slug:'bloomcraft',type:'React · Creative tools',summary:'A digital flower studio for creating personalized virtual bouquets and meaningful gifts.',description:'A browser-based creative studio with an interactive flower catalog, customizable bouquet arrangements, wrappers, ribbons and notes, recipient previews and share/export tools. Creations can be saved locally and shared through compressed links. Optional hosted media and scheduled delivery require a configured backend.',tech:'React, Vite, Tailwind CSS, Lucide React',focus:'Interactive SVG design, bouquet composition, client-side storage, gift sharing',theme:'bloomcraft',color:'#d9b7c1',hi:'#b67391',bg:'#674557',window:'#493745',text:'#fff1f4'},
   {title:'Gym App',slug:'gym-app',type:'Fitness · Web experience',summary:'An architectural training-facility frontend featuring interactive information and technical metrics.',description:'A digital front-end for a high-performance training facility, combining interactive information panels, technical metrics and a structured visual experience.',tech:'JavaScript',focus:'Interactive content, data-led frontend, responsive design',theme:'gym',color:'#d8a084',hi:'#b6735a',bg:'#633b37',window:'#292526',text:'#f0d7bc'},
   {title:'Instagram Clone',slug:'instagram-clone',type:'Social · UI/UX',summary:'A responsive social-media frontend project that explores feed, stories, reels and profile management.',description:'A personal frontend practice project using React and Tailwind CSS. It explores the familiar social-media experience, including a feed, stories, reels and profile management.',tech:'React, Tailwind CSS',focus:'Responsive social interfaces, reusable components',theme:'social',color:'#d3a8b8',hi:'#b96584',bg:'#733c59',window:'#473342',text:'#faf0e2'},
-  {title:'Lofi Study Room',slug:'LOFI-STUDY-ROOM',type:'Audio · Productivity',summary:'A relaxing browser-based focus room with a Pomodoro timer, tasks and a generative audio engine.',description:'A cozy retro-inspired productivity application designed to create a focused study atmosphere. Combines a Pomodoro timer, task management and a generative audio engine.',tech:'JavaScript · Browser audio',focus:'Focus tools, interactive timing, audio experience',theme:'lofi',color:'#b8adc3',hi:'#87759e',bg:'#4a385b',window:'#271e36',text:'#f8d3a3'},
+  {title:'Lo-Fi Study Room',slug:'LOFI-STUDY-ROOM',type:'Interactive · Productivity',summary:'An immersive study sanctuary with animated environments, customizable ambience and a complete set of focus tools.',description:'A browser-based productivity space featuring 15 animated scenes, procedural lo-fi music, a 15-channel ambient mixer, customizable rooms and virtual companions. Pomodoro and stopwatch modes, tasks, planning, journaling, statistics, and focus rewards help users build study routines. Local progress is saved in the browser; account sync and shared study rooms require a configured Firebase backend.',tech:'JavaScript, HTML5 Canvas, Web Audio API, Tailwind CSS',focus:'Animated canvas environments, generative audio, productivity tools, responsive interfaces',theme:'lofi',color:'#b8adc3',hi:'#87759e',bg:'#4a385b',window:'#271e36',text:'#f8d3a3'},
   {title:'What to Watch',slug:'what-to-watch',type:'API · Movies',summary:'A movie-discovery web project designed to help people explore what to watch next.',description:'A film-focused web application from my project collection. Explore the live application and its source code to learn how it works.',tech:'JavaScript · Web API project',focus:'Movie discovery, browsing experience',theme:'watch',color:'#d9ba84',hi:'#a78458',bg:'#604537',window:'#302833',text:'#f7d8ae'},
   {title:'Language App',slug:'language-app',type:'React · Education',summary:'Linguist Legend makes learning languages feel like an interactive, game-inspired challenge.',description:'Linguist Legend is a game-inspired language learning platform designed around word challenges, ordering exercises and a structured learning sequence.',tech:'React · JavaScript',focus:'Gamified learning, interactive exercises',theme:'language',color:'#dab284',hi:'#bf975c',bg:'#815b39',window:'#43362d',text:'#ffebc4'},
   {title:'Shoes Shop',slug:'shoes-shop',type:'React · E-commerce',summary:'A modern e-commerce frontend with a bold Neo-Brutalist design aesthetic.',description:'A shoes-focused e-commerce frontend built with React, Vite and Tailwind CSS. The project explores a distinctive Neo-Brutalist visual approach to online shopping.',tech:'React, Vite, Tailwind CSS',focus:'E-commerce UI, design system, responsive layout',theme:'shoes',color:'#c6b7a3',hi:'#9a9285',bg:'#544f49',window:'#413b36',text:'#f5eadd'},
@@ -115,25 +115,25 @@ const galleryScreens = {
   "LOFI-STUDY-ROOM": [
     [
       "LOFI-STUDY-ROOM.jpg",
-      "Focus timer and study dashboard",
+      "Cozy Bedroom with animated rain, task list and focus clock",
       1363,
       936
     ],
     [
       "LOFI-STUDY-ROOM-2.jpg",
-      "Neon study environment",
+      "Enchanted Library and Pomodoro focus timer",
       1363,
       936
     ],
     [
       "LOFI-STUDY-ROOM-3.jpg",
-      "Night train scene and short timer",
+      "Seaside Retreat and 15-channel ambient sound mixer",
       1363,
       936
     ],
     [
       "LOFI-STUDY-ROOM-4.jpg",
-      "Zen mode and timer settings",
+      "Cherry Blossom Room with room customization and rewards",
       1363,
       936
     ]

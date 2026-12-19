@@ -6,7 +6,7 @@ const stage=$('stage'), camera=$('camera'), scroll=$('projectScroll'), panel=$('
 let view='home', index=0, rowHeight=105, paused=media.matches, motionFrame=0, cameraFrom=null, cameraTo=null, cameraNow=null, startedAt=0, lastFrame=0;
 let pointerX=0,pointerY=0,parallaxX=0,parallaxY=0,scrollTarget=0,scrollFloat=0,scrollFrame=0,lastScrollFrame=0,scrollTimer=0,scrollProgrammatic=false,previewTimer=0,homeWheelUntil=0,scrollingTouch=false;
 let lastGalleryWheel=0,lastWheelDirection=0,edgeGesture=false,edgeWheel=0,listTouch=null,leftWheel=0;
-const screenshotPath=file=>'assets/'+encodeURIComponent(file)+'?v=6';
+const screenshotPath=file=>'assets/'+encodeURIComponent(file)+'?v=9';
 const shotPath=p=>screenshotPath(p.slug+'.jpg');
 function galleryMarkup(p){
  const screens=galleryScreens[p.slug];
