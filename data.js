@@ -1,5 +1,6 @@
 const projects = [
   {title:'Real Estate',slug:'real-state',type:'React · Real estate',summary:'A property-focused front-end project exploring a clear, modern real-estate web experience.',description:'A real-estate web application from my portfolio. View the live project and GitHub source for the full implementation.',tech:'React · JavaScript',focus:'Property browsing, responsive interfaces',theme:'estate',color:'#aab9c0',hi:'#8aabb7',bg:'#4b6476',window:'#314957',text:'#efe9dc'},
+  {title:'BloomCraft',slug:'bloomcraft',type:'React · Creative tools',summary:'A digital flower studio for creating personalized virtual bouquets and meaningful gifts.',description:'A browser-based creative studio with an interactive flower catalog, customizable bouquet arrangements, wrappers, ribbons and notes, recipient previews and share/export tools. Creations can be saved locally and shared through compressed links. Optional hosted media and scheduled delivery require a configured backend.',tech:'React, Vite, Tailwind CSS, Lucide React',focus:'Interactive SVG design, bouquet composition, client-side storage, gift sharing',theme:'bloomcraft',color:'#d9b7c1',hi:'#b67391',bg:'#674557',window:'#493745',text:'#fff1f4'},
   {title:'Gym App',slug:'gym-app',type:'Fitness · Web experience',summary:'An architectural training-facility frontend featuring interactive information and technical metrics.',description:'A digital front-end for a high-performance training facility, combining interactive information panels, technical metrics and a structured visual experience.',tech:'JavaScript',focus:'Interactive content, data-led frontend, responsive design',theme:'gym',color:'#d8a084',hi:'#b6735a',bg:'#633b37',window:'#292526',text:'#f0d7bc'},
   {title:'Instagram Clone',slug:'instagram-clone',type:'Social · UI/UX',summary:'A responsive social-media frontend project that explores feed, stories, reels and profile management.',description:'A personal frontend practice project using React and Tailwind CSS. It explores the familiar social-media experience, including a feed, stories, reels and profile management.',tech:'React, Tailwind CSS',focus:'Responsive social interfaces, reusable components',theme:'social',color:'#d3a8b8',hi:'#b96584',bg:'#733c59',window:'#473342',text:'#faf0e2'},
   {title:'Lofi Study Room',slug:'LOFI-STUDY-ROOM',type:'Audio · Productivity',summary:'A relaxing browser-based focus room with a Pomodoro timer, tasks and a generative audio engine.',description:'A cozy retro-inspired productivity application designed to create a focused study atmosphere. Combines a Pomodoro timer, task management and a generative audio engine.',tech:'JavaScript · Browser audio',focus:'Focus tools, interactive timing, audio experience',theme:'lofi',color:'#b8adc3',hi:'#87759e',bg:'#4a385b',window:'#271e36',text:'#f8d3a3'},
@@ -19,6 +20,32 @@ const skills=['JavaScript (ES6+)','TypeScript','React.js','Next.js','HTML5','CSS
 
 // Screens captured from the actual public projects; mock/demo states are labelled.
 const galleryScreens = {
+  "bloomcraft": [
+    [
+      "bloomcraft.jpg",
+      "Bouquet editor and flower catalogue",
+      1363,
+      936
+    ],
+    [
+      "bloomcraft-2.jpg",
+      "Vase arrangements, companion gifts and flower meanings",
+      1363,
+      936
+    ],
+    [
+      "bloomcraft-3.jpg",
+      "Interactive gift envelope · sample recipient",
+      1363,
+      936
+    ],
+    [
+      "bloomcraft-4.jpg",
+      "Recipient experience and handwritten card · sample gift",
+      1348,
+      926
+    ]
+  ],
   "react-expense-tracker": [
     [
       "react-expense-tracker.jpg",
