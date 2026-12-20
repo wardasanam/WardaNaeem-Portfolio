@@ -365,6 +365,7 @@ const GET_SECTIONS = (t) => [
     { title: t('pWatch'), genre: t('lang') === 'de' ? 'API • Filme' : 'API • Movies', color: 'from-yellow-400 to-orange-600', viewers: t('popular'), link: 'https://wardasanam.github.io/what-to-watch/', icon: Film },
     { title: t('pTask'), genre: t('lang') === 'de' ? 'Produktivität • Tools' : 'Productivity • Tools', color: 'from-teal-400 to-emerald-700', viewers: t('productivity'), link: 'https://wardasanam.github.io/TaskDrops/', icon: CheckSquare },
     { title: t('pLanguage'), genre: 'React • Education', color: 'from-amber-400 to-orange-600', viewers: t('viral'), link: 'https://wardasanam.github.io/language-app/', icon: Languages },
+    { title: 'Aurella Nail Studio', genre: t('lang') === 'de' ? 'Interaktiv • Nageldesign' : 'Interactive • Nail design', color: 'from-rose-400 to-fuchsia-800', viewers: t('trending'), link: 'https://aurella-nail-studio.maroonporpoise32.chatgpt.site', icon: Store },
     { title: t('pShoes'), genre: 'React • Shop', color: 'from-zinc-500 to-zinc-900', viewers: t('trending'), link: 'https://wardasanam.github.io/shoes-shop/', icon: Store },
     { title: t('pTea'), genre: 'React • Community', color: 'from-lime-500 to-green-700', viewers: t('chill'), link: 'https://wardasanam.github.io/spill-the-tea/', icon: Coffee },
     { title: t('pReal'), genre: 'React • Estate', color: 'from-blue-600 to-slate-900', viewers: t('top10'), link: 'https://wardasanam.github.io/real-state/', icon: Home },
