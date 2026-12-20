@@ -8,7 +8,8 @@ const projects = [
   {title:'Language App',slug:'language-app',type:'React · Education',summary:'Linguist Legend makes learning languages feel like an interactive, game-inspired challenge.',description:'Linguist Legend is a game-inspired language learning platform designed around word challenges, ordering exercises and a structured learning sequence.',tech:'React · JavaScript',focus:'Gamified learning, interactive exercises',theme:'language',color:'#dab284',hi:'#bf975c',bg:'#815b39',window:'#43362d',text:'#ffebc4'},
   {title:'Shoes Shop',slug:'shoes-shop',type:'React · E-commerce',summary:'A modern e-commerce frontend with a bold Neo-Brutalist design aesthetic.',description:'A shoes-focused e-commerce frontend built with React, Vite and Tailwind CSS. The project explores a distinctive Neo-Brutalist visual approach to online shopping.',tech:'React, Vite, Tailwind CSS',focus:'E-commerce UI, design system, responsive layout',theme:'shoes',color:'#c6b7a3',hi:'#9a9285',bg:'#544f49',window:'#413b36',text:'#f5eadd'},
   {title:'Spill the Tea',slug:'spill-the-tea',type:'React · Community',summary:'A playful anonymous confession platform with reactions and time-limited posts.',description:'An anonymous community platform where users can share confessions, react and see a timeline evolve in real time before posts expire after 24 hours.',tech:'React · JavaScript',focus:'Community interaction, real-time feed, ephemeral content',theme:'tea',color:'#b1c69b',hi:'#829966',bg:'#405939',window:'#3a5036',text:'#f0eac9'},
-  {title:'Expense Tracker',slug:'react-expense-tracker',type:'React · Finance',summary:'A personal finance dashboard that brings income, expenses and spending patterns into a single, clear experience.',description:'A personal expense tracker built with React, Firebase and Tailwind CSS. It lets users track their income and expenses, visualise spending habits and manage their personal finances.',tech:'React, Firebase, Tailwind CSS',focus:'Financial tracking, data visualisation, responsive dashboard',theme:'finance',color:'#9dbb9c',hi:'#658d7c',bg:'#2f5146',window:'#f2f1e7',text:'#2d4d3a'}
+  {title:'Expense Tracker',slug:'react-expense-tracker',type:'React · Finance',summary:'A personal finance dashboard that brings income, expenses and spending patterns into a single, clear experience.',description:'A personal expense tracker built with React, Firebase and Tailwind CSS. It lets users track their income and expenses, visualise spending habits and manage their personal finances.',tech:'React, Firebase, Tailwind CSS',focus:'Financial tracking, data visualisation, responsive dashboard',theme:'finance',color:'#9dbb9c',hi:'#658d7c',bg:'#2f5146',window:'#f2f1e7',text:'#2d4d3a'},
+  {title:'Aurela Nails',slug:'aurela-nails',type:'WebGL · E-commerce',summary:'A luxury nail lacquer storefront with an animated product lineup and an interactive virtual manicure.',description:'Aurella is a front-end beauty storefront featuring six nail lacquer shades, a cinematic zoom into a manicure preview, real-time color switching, an interactive collection and a locally saved shopping bag. The experience uses WebGL for nail rendering with a Canvas fallback; checkout is a demonstration only.',tech:'HTML5, CSS3, JavaScript, WebGL, Canvas, Web Animations API',focus:'Cinematic product transitions, virtual shade previews, responsive e-commerce, local shopping bag',theme:'aurela',color:'#e4b7c1',hi:'#b57083',bg:'#834355',window:'#542239',text:'#fff1ed'}
 ].map(p=>({...p,site:'https://wardasanam.github.io/'+p.slug+'/',repo:'https://github.com/wardasanam/'+p.slug}));
 const experience=[
   {period:'Feb 2023 – Oct 2023',title:'Front-End Developer',organisation:'Zelantic · Würzburg',description:'Developed secure interactive web applications and custom UI libraries to boost productivity.'},
@@ -20,6 +21,32 @@ const skills=['JavaScript (ES6+)','TypeScript','React.js','Next.js','HTML5','CSS
 
 // Screens captured from the actual public projects; mock/demo states are labelled.
 const galleryScreens = {
+  "aurela-nails": [
+  [
+    "aurela-nails.jpg",
+    "Animated storefront and nail lacquer lineup",
+    1348,
+    926
+  ],
+  [
+    "aurela-nails-2.jpg",
+    "Virtual manicure close-up and shade switching",
+    1348,
+    926
+  ],
+  [
+    "aurela-nails-3.jpg",
+    "Six-shade product catalogue",
+    1348,
+    926
+  ],
+  [
+    "aurela-nails-4.jpg",
+    "Shopping bag with sample item · demo checkout",
+    1363,
+    936
+  ]
+],
   "bloomcraft": [
     [
       "bloomcraft.jpg",
