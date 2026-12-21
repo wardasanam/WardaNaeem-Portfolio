@@ -8,6 +8,8 @@ const projects = [
   {title:'Aurela Nails',slug:'aurela-nails',type:'WebGL · E-commerce',summary:'A luxury nail lacquer storefront with an animated product lineup and an interactive virtual manicure.',description:'Aurella is a front-end beauty storefront featuring six nail lacquer shades, a cinematic zoom into a manicure preview, real-time color switching, an interactive collection and a locally saved shopping bag. The experience uses WebGL for nail rendering with a Canvas fallback; checkout is a demonstration only.',tech:'HTML5, CSS3, JavaScript, WebGL, Canvas, Web Animations API',focus:'Cinematic product transitions, virtual shade previews, responsive e-commerce, local shopping bag',theme:'aurela',color:'#e4b7c1',hi:'#b57083',bg:'#834355',window:'#542239',text:'#fff1ed'},
   {title:'FORMÉ STUDIO',slug:'forme-studio',type:'React · Fashion e-commerce',summary:'An interactive streetwear showroom where shoppers can explore complete looks or browse individual pieces on a clothing rail.',description:'I built a swipeable lookbook that brings each outfit into focus as the models move along a curved path. Shoppers can pull a garment forward from the rail, inspect the fabric, select a size and try the demo checkout. The wishlist and bag persist between visits in local storage.',tech:'React, Vite, Tailwind CSS, Framer Motion, Lucide React, Web Animations API',focus:'Touch navigation, depth-based animation, product transitions and shopping interactions',theme:'forme',color:'#c7c2b5',hi:'#989d83',bg:'#535b4f',window:'#30382e',text:'#fffaf0'},
   {title:'VANTA',slug:'vanta',type:'Three.js · E-commerce',summary:'A 3D sneaker showroom where visitors can browse an illuminated sneaker wall and inspect each shoe from every angle.',description:'I built a virtual sneaker wall with 12 product concepts. Select a pair to bring it into the spotlight, rotate it, switch colorways and compare the side, heel and sole. The store includes search, category filters, a wishlist, size selection and a shopping bag with simulated checkout.',tech:'React, Three.js, WebGL, Vite, Tailwind CSS, Lucide React',focus:'Interactive 3D rendering, real-time material changes, touch controls and product navigation',theme:'vanta',color:'#f4a16d',hi:'#ff752b',bg:'#543525',window:'#201c1a',text:'#fff4eb'}
+,
+  {title:'CASE 404',slug:'case-404',type:'Three.js · Interactive Game',summary:'A cinematic detective mystery set in a rain-soaked hotel, with a fully interactive 3D investigation.',description:'Explore a detective office, inspect confidential files, reveal hidden UV ink, match fingerprints, connect evidence with red strings and unlock a mechanical vault. Reconstruct the timeline and submit a final typewritten accusation. The experience includes 24 clues, saved progress, touch controls and a reduced-motion mode.',tech:'JavaScript, Three.js, WebGL, GSAP, HTML5 Canvas, Web Audio API, CSS3',focus:'Cinematic 3D camera choreography, interactive forensic tools, puzzle logic and responsive design',theme:'case404',color:'#e4c28a',hi:'#be8a51',bg:'#483023',window:'#171513',text:'#fff1d2'},
 ].map(p=>({...p,site:'https://wardasanam.github.io/'+p.slug+'/',repo:'https://github.com/wardasanam/'+p.slug}));
 const experience=[
   {period:'Feb 2023 – Oct 2023',title:'Front-End Developer',organisation:'Zelantic · Würzburg',description:'Developed secure interactive web applications and custom UI libraries to boost productivity.'},
@@ -19,6 +21,12 @@ const skills=['JavaScript (ES6+)','TypeScript','React.js','Next.js','HTML5','CSS
 
 // Screens captured from the actual public projects; mock/demo states are labelled.
 const galleryScreens = {
+  "case-404": [
+    ["case-404.jpg","Cinematic opening and classified case file",1280,800],
+    ["case-404-2.jpg","Detective office and mechanical filing cabinet",1280,800],
+    ["case-404-3.jpg","Interactive forensic magnifying glass",1280,800],
+    ["case-404-4.jpg","Evidence board and red-string connections",1280,800]
+  ],
   "vanta": [
     ["vanta.jpg", "Two-tier sneaker wall with category filters", 1363, 936],
     ["vanta-2.jpg", "Search by sneaker or colorway", 1363, 936],
