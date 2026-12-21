@@ -1,7 +1,6 @@
 const projects = [
   {title:'BloomCraft',slug:'bloomcraft',type:'React · Creative tools',summary:'A digital flower studio for creating personalized virtual bouquets and meaningful gifts.',description:'A browser-based creative studio with an interactive flower catalog, customizable bouquet arrangements, wrappers, ribbons and notes, recipient previews and share/export tools. Creations can be saved locally and shared through compressed links. Optional hosted media and scheduled delivery require a configured backend.',tech:'React, Vite, Tailwind CSS, Lucide React',focus:'Interactive SVG design, bouquet composition, client-side storage, gift sharing',theme:'bloomcraft',color:'#d9b7c1',hi:'#b67391',bg:'#674557',window:'#493745',text:'#fff1f4'},
   {title:'Lo-Fi Study Room',slug:'LOFI-STUDY-ROOM',type:'Interactive · Productivity',summary:'An immersive study sanctuary with animated environments, customizable ambience and a complete set of focus tools.',description:'A browser-based productivity space featuring 15 animated scenes, procedural lo-fi music, a 15-channel ambient mixer, customizable rooms and virtual companions. Pomodoro and stopwatch modes, tasks, planning, journaling, statistics, and focus rewards help users build study routines. Local progress is saved in the browser; account sync and shared study rooms require a configured Firebase backend.',tech:'JavaScript, HTML5 Canvas, Web Audio API, Tailwind CSS',focus:'Animated canvas environments, generative audio, productivity tools, responsive interfaces',theme:'lofi',color:'#b8adc3',hi:'#87759e',bg:'#4a385b',window:'#271e36',text:'#f8d3a3'},
-  {title:'What to Watch',slug:'what-to-watch',type:'API · Movies',summary:'A movie-discovery web project designed to help people explore what to watch next.',description:'A film-focused web application from my project collection. Explore the live application and its source code to learn how it works.',tech:'JavaScript · Web API project',focus:'Movie discovery, browsing experience',theme:'watch',color:'#d9ba84',hi:'#a78458',bg:'#604537',window:'#302833',text:'#f7d8ae'},
   {title:'Spill the Tea',slug:'spill-the-tea',type:'React · Community',summary:'A playful anonymous confession platform with reactions and time-limited posts.',description:'An anonymous community platform where users can share confessions, react and see a timeline evolve in real time before posts expire after 24 hours.',tech:'React · JavaScript',focus:'Community interaction, real-time feed, ephemeral content',theme:'tea',color:'#b1c69b',hi:'#829966',bg:'#405939',window:'#3a5036',text:'#f0eac9'},
   {title:'Aurela Nails',slug:'aurela-nails',type:'WebGL · E-commerce',summary:'A luxury nail lacquer storefront with an animated product lineup and an interactive virtual manicure.',description:'Aurella is a front-end beauty storefront featuring six nail lacquer shades, a cinematic zoom into a manicure preview, real-time color switching, an interactive collection and a locally saved shopping bag. The experience uses WebGL for nail rendering with a Canvas fallback; checkout is a demonstration only.',tech:'HTML5, CSS3, JavaScript, WebGL, Canvas, Web Animations API',focus:'Cinematic product transitions, virtual shade previews, responsive e-commerce, local shopping bag',theme:'aurela',color:'#e4b7c1',hi:'#b57083',bg:'#834355',window:'#542239',text:'#fff1ed'},
   {title:'FORMÉ STUDIO',slug:'forme-studio',type:'React · Fashion e-commerce',summary:'An interactive streetwear showroom where shoppers can explore complete looks or browse individual pieces on a clothing rail.',description:'I built a swipeable lookbook that brings each outfit into focus as the models move along a curved path. Shoppers can pull a garment forward from the rail, inspect the fabric, select a size and try the demo checkout. The wishlist and bag persist between visits in local storage.',tech:'React, Vite, Tailwind CSS, Framer Motion, Lucide React, Web Animations API',focus:'Touch navigation, depth-based animation, product transitions and shopping interactions',theme:'forme',color:'#c7c2b5',hi:'#989d83',bg:'#535b4f',window:'#30382e',text:'#fffaf0'},
@@ -127,32 +126,6 @@ const galleryScreens = {
       "Cherry Blossom Room with room customization and rewards",
       1363,
       936
-    ]
-  ],
-  "what-to-watch": [
-    [
-      "what-to-watch.jpg",
-      "Movie discovery and filters",
-      1348,
-      926
-    ],
-    [
-      "what-to-watch-2.jpg",
-      "Movie details",
-      1348,
-      926
-    ],
-    [
-      "what-to-watch-3.jpg",
-      "Recommendations and cast",
-      1348,
-      926
-    ],
-    [
-      "what-to-watch-4.jpg",
-      "Search by actor",
-      1348,
-      926
     ]
   ],
   "spill-the-tea": [
