@@ -1,91 +1,50 @@
-# **📱 Social Portfolio: The Ultimate Interactive Developer Profile**
+# Warda Naeem — Front-End Developer Portfolio
 
-**"Not just a portfolio, it's a feed."**
+[**Explore the live portfolio**](https://wardasanam.github.io/WardaNaeem-Portfolio/)
 
-This is a cutting-edge, interactive portfolio application built with **React** and **Framer Motion**. It reimagines the traditional developer resume by presenting it through the lens of popular social media interfaces (TikTok, Instagram, Facebook, Twitter/X).
+An interactive, animated portfolio showcasing my front-end development and creative web projects. Based in Cologne, Germany.
 
-It features a fully immersive 3D Project Hub, gamified elements (BitPet, Graffiti Mode), and complete English/German internationalization.
+## Portfolio features
 
-## **✨ Key Features**
+- Immersive animated workspace with camera zoom transitions.
+- Interactive project navigation and detailed screenshot galleries.
+- Responsive layout, custom SVG logo and animation pause control.
+- About section, résumé and contact links.
 
-### **🎨 Dynamic Themes**
+## Selected projects (9)
 
-Switch between four distinct UI modes, each with unique layouts and interactions:
+| Project | Description | Technologies | Links |
+| --- | --- | --- | --- |
+| BloomCraft | A digital flower studio for creating personalized virtual bouquets and meaningful gifts. | React, Vite, Tailwind CSS, Lucide React | [Live demo](https://wardasanam.github.io/bloomcraft/) · [Source](https://github.com/wardasanam/bloomcraft) |
+| Instagram Clone | A responsive social-media frontend project that explores feed, stories, reels and profile management. | React, Tailwind CSS | [Live demo](https://wardasanam.github.io/instagram-clone/) · [Source](https://github.com/wardasanam/instagram-clone) |
+| Lo-Fi Study Room | An immersive study sanctuary with animated environments, customizable ambience and a complete set of focus tools. | JavaScript, HTML5 Canvas, Web Audio API, Tailwind CSS | [Live demo](https://wardasanam.github.io/LOFI-STUDY-ROOM/) · [Source](https://github.com/wardasanam/LOFI-STUDY-ROOM) |
+| What to Watch | A movie-discovery web project designed to help people explore what to watch next. | JavaScript · Web API project | [Live demo](https://wardasanam.github.io/what-to-watch/) · [Source](https://github.com/wardasanam/what-to-watch) |
+| Language App | Linguist Legend makes learning languages feel like an interactive, game-inspired challenge. | React · JavaScript | [Live demo](https://wardasanam.github.io/language-app/) · [Source](https://github.com/wardasanam/language-app) |
+| Spill the Tea | A playful anonymous confession platform with reactions and time-limited posts. | React · JavaScript | [Live demo](https://wardasanam.github.io/spill-the-tea/) · [Source](https://github.com/wardasanam/spill-the-tea) |
+| Aurela Nails | A luxury nail lacquer storefront with an animated product lineup and an interactive virtual manicure. | HTML5, CSS3, JavaScript, WebGL, Canvas, Web Animations API | [Live demo](https://wardasanam.github.io/aurela-nails/) · [Source](https://github.com/wardasanam/aurela-nails) |
+| FORMÉ STUDIO | An interactive streetwear showroom where shoppers can explore complete looks or browse individual pieces on a clothing rail. | React, Vite, Tailwind CSS, Framer Motion, Lucide React, Web Animations API | [Live demo](https://wardasanam.github.io/forme-studio/) · [Source](https://github.com/wardasanam/forme-studio) |
+| VANTA | A 3D sneaker showroom where visitors can browse an illuminated sneaker wall and inspect each shoe from every angle. | React, Three.js, WebGL, Vite, Tailwind CSS, Lucide React | [Live demo](https://wardasanam.github.io/vanta/) · [Source](https://github.com/wardasanam/vanta) |
 
-* **TikTok Mode:** Vertical snap-scrolling, immersive video-style layout, and live stream simulation.  
-* **Instagram Mode:** Grid/List views, stories, and a clean, photo-centric aesthetic.  
-* **Facebook Mode:** Traditional timeline feed with friend requests and "memories."  
-* **Twitter/X Mode:** Thread-based experience with "What's Happening" sidebars.
+Some storefronts use simulated checkout; optional backend features require configuration.
 
-### **🚀 3D Project Hub**
+## Current website stack
 
-A centerpiece interaction where your projects orbit in a 3D space.
+HTML5, CSS3, JavaScript and SVG, hosted on GitHub Pages.
 
-* **Interactive Sphere:** Projects float as glossy 3D icons.  
-* **Hover Effects:** Icons gently fade to reveal project titles.  
-* **Physics-based Animation:** Smooth spring and damping effects using Framer Motion.
+The current portfolio is maintained on the [`gh-pages` branch](https://github.com/wardasanam/WardaNaeem-Portfolio/tree/gh-pages). The default branch contains an earlier React-based portfolio implementation.
 
-### **🎮 Gamification & Fun**
+## Run the current portfolio locally
 
-* **Graffiti Mode:** Draw anywhere on the screen with a spray can effect.  
-* **Sticker Drawer:** Drag and drop "developer humor" stickers (e.g., "Works on my machine", "Legacy Code") anywhere.  
-* **BitPet:** A virtual pet that follows your mouse, sleeps when idle, and eats when clicked.  
-* **Music Player:** A draggable lo-fi beats player.  
-* **Like System:** Interactive like buttons with confetti explosions and floating hearts.
+```bash
+git clone --branch gh-pages https://github.com/wardasanam/WardaNaeem-Portfolio.git
+cd WardaNaeem-Portfolio
+python -m http.server 8000
+```
 
-### **🌍 Internationalization (i18n)**
+Open http://localhost:8000 in your browser.
 
-* **Bilingual Support:** Instantly toggle between **English** and **German**.  
-* **Deep Translation:** Translates UI labels, navigation, project titles, and content sections seamlessly.
+## Contact
 
-## **🛠️ Tech Stack**
-
-* **Core:** React.js (Hooks, Functional Components)  
-* **Styling:** Tailwind CSS (Responsive, Glassmorphism, Gradients)  
-* **Animation:** Framer Motion (Complex layout transitions, 3D transforms, Springs)  
-* **Icons:** Lucide React  
-* **Sound:** Web Audio API (Procedurally generated sound effects for clicks, pops, and interactions)
-
-## **🚀 Quick Start**
-
-1. **Clone the repository**  
-   git clone \[https://github.com/yourusername/social-portfolio.git\](https://github.com/yourusername/social-portfolio.git)
-
-2. **Install dependencies**  
-   npm install  
-   \# or  
-   yarn install
-
-3. **Run the development server**  
-   npm start  
-   \# or  
-   yarn start
-
-## **🕹️ Controls**
-
-* **Top Left Menu:**  
-  * **Theme Button:** Cycles through social media themes.  
-  * **Lang (EN/DE):** Toggles language.  
-  * **Code Icon:** Toggles "Developer Mode" (Matrix rain view showing raw JSON data).  
-  * **Grip Icon:** Enables "Edit Mode" to drag and reorder sections vertically.  
-  * **Pen Icon:** Activates Graffiti drawing mode.  
-* **Project Hub:** Click the center button to expand/collapse the 3D orbit.  
-* **BitPet:** Click to feed it\!
-
-## **📝 Customization**
-
-To personalize this portfolio, modify the constants at the top of index.html (or App.js):
-
-1. **PROFILE**: Update avatar and cover images.  
-2. **INITIAL\_SECTIONS**:  
-   * **intro**: Name, handle, bio, and stats.  
-   * **projects**: Add your own projects with titles, links, and icons.  
-   * **experience / education**: Update your history.  
-   * **skills**: Modify the tag list.  
-3. **UI\_TRANSLATIONS**: Add or modify text for localization.
-
-## **📄 License**
-
-This project is open source and available under the [MIT License](https://www.google.com/search?q=LICENSE).
-
-*Created with ❤️ and a lot of caffeine by \[Warda Naeem\]*
+- [GitHub](https://github.com/wardasanam)
+- [LinkedIn](https://www.linkedin.com/in/wardanaeem2/)
+- [Email](mailto:wardanaeem2@gmail.com)
