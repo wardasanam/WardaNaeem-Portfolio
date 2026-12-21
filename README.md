@@ -11,7 +11,7 @@ An interactive, animated portfolio showcasing my front-end development and creat
 - Responsive layout, custom SVG logo and animation pause control.
 - About section, résumé and contact links.
 
-## Selected projects (9)
+## Selected projects (10)
 
 | Project | Description | Technologies | Links |
 | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ An interactive, animated portfolio showcasing my front-end development and creat
 | Aurela Nails | A luxury nail lacquer storefront with an animated product lineup and an interactive virtual manicure. | HTML5, CSS3, JavaScript, WebGL, Canvas, Web Animations API | [Live demo](https://wardasanam.github.io/aurela-nails/) · [Source](https://github.com/wardasanam/aurela-nails) |
 | FORMÉ STUDIO | An interactive streetwear showroom where shoppers can explore complete looks or browse individual pieces on a clothing rail. | React, Vite, Tailwind CSS, Framer Motion, Lucide React, Web Animations API | [Live demo](https://wardasanam.github.io/forme-studio/) · [Source](https://github.com/wardasanam/forme-studio) |
 | VANTA | A 3D sneaker showroom where visitors can browse an illuminated sneaker wall and inspect each shoe from every angle. | React, Three.js, WebGL, Vite, Tailwind CSS, Lucide React | [Live demo](https://wardasanam.github.io/vanta/) · [Source](https://github.com/wardasanam/vanta) |
+| CASE 404 | A cinematic 3D detective game featuring forensic puzzles, evidence connections and an interactive case report. | JavaScript, Three.js, WebGL, GSAP, HTML5 Canvas, Web Audio API, CSS3 | [Live demo](https://wardasanam.github.io/case-404/) · [Source](https://github.com/wardasanam/case-404) |
 
 Some storefronts use simulated checkout; optional backend features require configuration.
 
