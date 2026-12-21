@@ -190,25 +190,25 @@ const galleryScreens = {
   "spill-the-tea": [
     [
       "spill-the-tea.jpg",
-      "Live community feed",
+      "Live feed · Cyber Acid theme",
       1363,
       936
     ],
     [
       "spill-the-tea-2.jpg",
-      "Emoji composer",
+      "Animated sticker library",
       1363,
       936
     ],
     [
       "spill-the-tea-3.jpg",
-      "Poll composer · unpublished example",
+      "Poll creator · unpublished sample",
       1363,
       936
     ],
     [
       "spill-the-tea-4.jpg",
-      "Sticker picker and alternate theme",
+      "Trending feed · Anime Lo-Fi theme",
       1363,
       936
     ]
