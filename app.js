@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id), clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const media=matchMedia('(prefers-reduced-motion: reduce)'), body=document.body, count=projects.length;
 const stage=$('stage'), camera=$('camera'), scroll=$('projectScroll'), panel=$('detailPanel'), list=$('projectList');
-let view='home', index=0, rowHeight=105, paused=media.matches, motionFrame=0, cameraFrom=null, cameraTo=null, cameraNow=null, startedAt=0, lastFrame=0;
+let view='home', index=0, rowHeight=105, scrollStep=105, paused=media.matches, motionFrame=0, cameraFrom=null, cameraTo=null, cameraNow=null, startedAt=0, lastFrame=0;
 let pointerX=0,pointerY=0,parallaxX=0,parallaxY=0,scrollTarget=0,scrollFloat=0,scrollFrame=0,lastScrollFrame=0,scrollTimer=0,scrollProgrammatic=false,previewTimer=0,homeWheelUntil=0,scrollingTouch=false;
 let lastGalleryWheel=0,lastWheelDirection=0,edgeGesture=false,edgeWheel=0,listTouch=null,leftWheel=0;
 const screenshotPath=file=>'assets/'+encodeURIComponent(file)+(file.startsWith('spill-the-tea')?'?v=15':'?v=9');
@@ -91,15 +91,17 @@ function moveCamera(immediate=false){
  if(immediate||media.matches){cameraFrom=next;cameraNow=next;parallaxX=parallaxY=0;draw(next)}else schedule();
 }
 
-// Equal blank space at both ends means the first and last project are always centered.
+// Use the full list height, with no artificial blank rows. Map project selection
+// onto the actual travel range so the first and last items remain reachable.
 function resizeList(){
- const h=scroll.clientHeight||180;rowHeight=innerWidth<=760?clamp(h*.58,70,100):clamp(h*.28,76,138);
- scroll.style.setProperty('--row-height',rowHeight+'px');const pad=Math.max(0,(h-rowHeight)/2);
- scroll.querySelectorAll('.list-spacer').forEach(el=>el.style.height=pad+'px');
+ const h=scroll.clientHeight||180;
+ rowHeight=Math.max(h/5,innerWidth<=760?clamp(h*.58,92,112):clamp(h*.28,76,138));
+ scroll.style.setProperty('--row-height',rowHeight+'px');
+ scrollStep=Math.max(1,(scroll.scrollHeight-scroll.clientHeight)/Math.max(1,count-1));
 }
 function clearScroll(){cancelAnimationFrame(scrollFrame);scrollFrame=0;lastScrollFrame=0;clearTimeout(scrollTimer);scrollProgrammatic=false}
 function alignList(i=index,smooth=false){
- clearScroll();scrollTarget=clamp(i,0,count-1)*rowHeight;
+ clearScroll();scrollTarget=clamp(i,0,count-1)*scrollStep;
  if(!smooth||media.matches){scroll.scrollTop=scrollTarget;select(i,{immediate:true});return}
  scrollProgrammatic=true;scheduleScroll();
 }
@@ -108,18 +110,18 @@ function scrollTick(now){
  scrollFrame=0;if(view!=='projects')return;
  const dt=lastScrollFrame?Math.min(50,now-lastScrollFrame):16;lastScrollFrame=now;
  const delta=scrollTarget-scrollFloat, f=media.matches?1:1-Math.exp(-dt/85);
- if(Math.abs(delta)<.6){scroll.scrollTop=scrollTarget;lastScrollFrame=0;scrollProgrammatic=false;select(Math.round(scroll.scrollTop/rowHeight),{immediate:true});return}
- scrollFloat+=delta*f;scroll.scrollTop=scrollFloat;select(Math.round(scroll.scrollTop/rowHeight));scrollFrame=requestAnimationFrame(scrollTick);
+ if(Math.abs(delta)<.6){scroll.scrollTop=scrollTarget;lastScrollFrame=0;scrollProgrammatic=false;select(Math.round(scroll.scrollTop/scrollStep),{immediate:true});return}
+ scrollFloat+=delta*f;scroll.scrollTop=scrollFloat;select(Math.round(scroll.scrollTop/scrollStep));scrollFrame=requestAnimationFrame(scrollTick);
 }
 function settle(){
  clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{
   if(view!=='projects'||scrollingTouch)return;
-  scrollTarget=clamp(Math.round((scrollFrame?scrollTarget:scroll.scrollTop)/rowHeight),0,count-1)*rowHeight;scheduleScroll();
+  scrollTarget=clamp(Math.round((scrollFrame?scrollTarget:scroll.scrollTop)/scrollStep),0,count-1)*scrollStep;scheduleScroll();
  },150);
 }
 scroll.addEventListener('scroll',()=>{
  if(view!=='projects')return;
- if(!scrollFrame){select(Math.round(scroll.scrollTop/rowHeight));scrollTarget=scroll.scrollTop;if(!scrollProgrammatic)settle()}
+ if(!scrollFrame){select(Math.round(scroll.scrollTop/scrollStep));scrollTarget=scroll.scrollTop;if(!scrollProgrammatic)settle()}
 },{passive:true});
 scroll.addEventListener('touchstart',e=>{clearScroll();scrollingTouch=true;listTouch={y:e.touches[0].clientY,atTop:scroll.scrollTop<3&&index===0}},{passive:true});
 scroll.addEventListener('touchend',e=>{scrollingTouch=false;const back=listTouch?.atTop&&e.changedTouches[0].clientY-listTouch.y>55;listTouch=null;if(back&&view==='projects'){zoomHome();return}settle()},{passive:true});
@@ -144,25 +146,25 @@ function step(n){
  if(view==='detail'){
   const i=clamp(index+n,0,count-1);if(i!==index){select(i,{immediate:true});history.pushState(null,'',hashFor('detail'));document.title=`${projects[index].title} — Warda Naeem`}
  }else{
-  const base=scrollFrame?Math.round(scrollTarget/rowHeight):index;alignList(base+n,true)
+  const base=scrollFrame?Math.round(scrollTarget/scrollStep):index;alignList(base+n,true)
  }
 }
 choices.forEach((b,i)=>b.addEventListener('click',()=>setView('detail',{selected:i})));
 dots.forEach((b,i)=>b.addEventListener('click',()=>alignList(i,true)));
 document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.nav)));
 $('previousProject').onclick=()=>step(-1);$('nextProject').onclick=()=>step(1);$('detailPrev').onclick=()=>step(-1);$('detailNext').onclick=()=>step(1);
-$('openProject').onclick=$('screenClick').onclick=()=>setView('detail',{selected:scrollProgrammatic?clamp(Math.round(scrollTarget/rowHeight),0,count-1):index});$('closeDetail').onclick=()=>setView('projects');
+$('openProject').onclick=$('screenClick').onclick=()=>setView('detail',{selected:scrollProgrammatic?clamp(Math.round(scrollTarget/scrollStep),0,count-1):index});$('closeDetail').onclick=()=>setView('projects');
 $('enterProjects').onclick=$('sceneEnter').onclick=()=>setView('projects');
 $('resumeOpen').onclick=()=>$('resumeDialog').showModal();$('resumeClose').onclick=()=>$('resumeDialog').close();$('resumeDialog').addEventListener('click',e=>{if(e.target===$('resumeDialog'))$('resumeDialog').close()});
 function updatePause(){body.classList.toggle('paused',paused);$('pause').textContent=paused?'▶':'Ⅱ';$('pause').setAttribute('aria-label',paused?'Resume animation':'Pause animation');$('pause').title=paused?'Resume animation':'Pause animation';schedule()}
 $('pause').onclick=()=>{paused=!paused;updatePause()};
 // Zoom out from the scene at any project, or from the list once its first item
-// is centered. Treat a wheel/trackpad burst as one gesture so list inertia never
+// is at the top. Treat a wheel/trackpad burst as one gesture so list inertia never
 // accidentally throws the visitor back to the homepage.
 function resetWheelGesture(){lastGalleryWheel=0;lastWheelDirection=0;edgeGesture=false;edgeWheel=0;leftWheel=0}
 function zoomHome(){homeWheelUntil=performance.now()+800;resetWheelGesture();setView('home')}
 function zoomProjects(){homeWheelUntil=performance.now()+800;resetWheelGesture();setView('projects')}
-function wheelPixels(e){return e.deltaMode===1?e.deltaY*20:e.deltaMode===2?e.deltaY*rowHeight:e.deltaY}
+function wheelPixels(e){return e.deltaMode===1?e.deltaY*20:e.deltaMode===2?e.deltaY*scrollStep:e.deltaY}
 window.addEventListener('wheel',e=>{
  if($('resumeDialog').open||e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX)||e.deltaY===0)return;
  const now=performance.now(),delta=wheelPixels(e),direction=Math.sign(delta);
@@ -179,7 +181,7 @@ window.addEventListener('wheel',e=>{
    else if(edgeGesture){edgeWheel+=-delta;if(edgeWheel>=41){zoomHome();return}}
   }else{edgeGesture=false;edgeWheel=leftWheel=0}
   if(!scrollFrame)scrollTarget=scroll.scrollTop;
-  scrollTarget=clamp(scrollTarget+clamp(delta*.86,-rowHeight*2.7,rowHeight*2.7),0,(count-1)*rowHeight);scheduleScroll();settle()
+  scrollTarget=clamp(scrollTarget+clamp(delta*.86,-scrollStep*2.7,scrollStep*2.7),0,(count-1)*scrollStep);scheduleScroll();settle()
  }else if(view==='detail'&&!e.target.closest('.detail-panel')){
   if(!e.target.closest('.detail-nav')){
    e.preventDefault();
