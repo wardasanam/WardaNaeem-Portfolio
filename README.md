@@ -11,15 +11,13 @@ An interactive, animated portfolio showcasing my front-end development and creat
 - Responsive layout, custom SVG logo and animation pause control.
 - About section, résumé and contact links.
 
-## Selected projects (10)
+## Selected projects (8)
 
 | Project | Description | Technologies | Links |
 | --- | --- | --- | --- |
 | BloomCraft | A digital flower studio for creating personalized virtual bouquets and meaningful gifts. | React, Vite, Tailwind CSS, Lucide React | [Live demo](https://wardasanam.github.io/bloomcraft/) · [Source](https://github.com/wardasanam/bloomcraft) |
-| Instagram Clone | A responsive social-media frontend project that explores feed, stories, reels and profile management. | React, Tailwind CSS | [Live demo](https://wardasanam.github.io/instagram-clone/) · [Source](https://github.com/wardasanam/instagram-clone) |
 | Lo-Fi Study Room | An immersive study sanctuary with animated environments, customizable ambience and a complete set of focus tools. | JavaScript, HTML5 Canvas, Web Audio API, Tailwind CSS | [Live demo](https://wardasanam.github.io/LOFI-STUDY-ROOM/) · [Source](https://github.com/wardasanam/LOFI-STUDY-ROOM) |
 | What to Watch | A movie-discovery web project designed to help people explore what to watch next. | JavaScript · Web API project | [Live demo](https://wardasanam.github.io/what-to-watch/) · [Source](https://github.com/wardasanam/what-to-watch) |
-| Language App | Linguist Legend makes learning languages feel like an interactive, game-inspired challenge. | React · JavaScript | [Live demo](https://wardasanam.github.io/language-app/) · [Source](https://github.com/wardasanam/language-app) |
 | Spill the Tea | A playful anonymous confession platform with reactions and time-limited posts. | React · JavaScript | [Live demo](https://wardasanam.github.io/spill-the-tea/) · [Source](https://github.com/wardasanam/spill-the-tea) |
 | Aurela Nails | A luxury nail lacquer storefront with an animated product lineup and an interactive virtual manicure. | HTML5, CSS3, JavaScript, WebGL, Canvas, Web Animations API | [Live demo](https://wardasanam.github.io/aurela-nails/) · [Source](https://github.com/wardasanam/aurela-nails) |
 | FORMÉ STUDIO | An interactive streetwear showroom where shoppers can explore complete looks or browse individual pieces on a clothing rail. | React, Vite, Tailwind CSS, Framer Motion, Lucide React, Web Animations API | [Live demo](https://wardasanam.github.io/forme-studio/) · [Source](https://github.com/wardasanam/forme-studio) |
