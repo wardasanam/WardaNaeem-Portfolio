@@ -269,3 +269,7 @@ body:not([data-view=home]) .hero-copy{transform:translate(-50%,-24px) scale(.92)
   .right>button#resumeOpen{min-width:0;padding-inline:8px;font-size:10px}
   .right .mail{width:34px}
 }
+
+/* Compact project list: start at the header and keep all rows visible. */
+.project-scroll{mask-image:none;-webkit-mask-image:none;overflow-anchor:none}
+.project-scroll .list-spacer{display:none}
