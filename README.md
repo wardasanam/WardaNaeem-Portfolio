@@ -11,7 +11,7 @@ An interactive, animated portfolio showcasing my front-end development and creat
 - Responsive layout, custom SVG logo and animation pause control.
 - About section, résumé and contact links.
 
-## Selected projects (8)
+## Selected projects (9)
 
 | Project | Description | Technologies | Links |
 | --- | --- | --- | --- |
@@ -23,6 +23,7 @@ An interactive, animated portfolio showcasing my front-end development and creat
 | FORMÉ STUDIO | An interactive streetwear showroom where shoppers can explore complete looks or browse individual pieces on a clothing rail. | React, Vite, Tailwind CSS, Framer Motion, Lucide React, Web Animations API | [Live demo](https://wardasanam.github.io/forme-studio/) · [Source](https://github.com/wardasanam/forme-studio) |
 | VANTA | A 3D sneaker showroom where visitors can browse an illuminated sneaker wall and inspect each shoe from every angle. | React, Three.js, WebGL, Vite, Tailwind CSS, Lucide React | [Live demo](https://wardasanam.github.io/vanta/) · [Source](https://github.com/wardasanam/vanta) |
 | CASE 404 | A cinematic 3D detective game featuring forensic puzzles, evidence connections and an interactive case report. | JavaScript, Three.js, WebGL, GSAP, HTML5 Canvas, Web Audio API, CSS3 | [Live demo](https://wardasanam.github.io/case-404/) · [Source](https://github.com/wardasanam/case-404) |
+| FRAME — Virtual Art Gallery | An immersive museum with 3D navigation, interactive paintings, a sculpture studio, guided tours and an accessible 2D exhibition. | React, Three.js, WebGL, Vite, Tailwind CSS, Lucide React | [Live demo](https://wardasanam.github.io/frame-art-gallery/) · [Source](https://github.com/wardasanam/frame-art-gallery) |
 
 Some storefronts use simulated checkout; optional backend features require configuration.
 
