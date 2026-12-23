@@ -11,7 +11,7 @@ An interactive, animated portfolio showcasing my front-end development and creat
 - Responsive layout, custom SVG logo and animation pause control.
 - About section, résumé and contact links.
 
-## Selected projects (9)
+## Selected projects (10)
 
 | Project | Description | Technologies | Links |
 | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ An interactive, animated portfolio showcasing my front-end development and creat
 | CASE 404 | A cinematic 3D detective game featuring forensic puzzles, evidence connections and an interactive case report. | JavaScript, Three.js, WebGL, GSAP, HTML5 Canvas, Web Audio API, CSS3 | [Live demo](https://wardasanam.github.io/case-404/) · [Source](https://github.com/wardasanam/case-404) |
 | FRAME — Virtual Art Gallery | An immersive museum with 3D navigation, interactive paintings, a sculpture studio, guided tours and an accessible 2D exhibition. | React, Three.js, WebGL, Vite, Tailwind CSS, Lucide React | [Live demo](https://wardasanam.github.io/frame-art-gallery/) · [Source](https://github.com/wardasanam/frame-art-gallery) |
 | LUXE — Beyond Driving | Cinematic automotive configurator with real-time vehicle finishes, virtual showrooms and a simulated test drive. | JavaScript, Three.js, WebGL 2, GSAP, Tailwind CSS, HTML5, Web Audio API | [Live demo](https://wardasanam.github.io/luxe-beyond-driving/) · [Source](https://github.com/wardasanam/luxe-beyond-driving) |
+| ORBIT — Beyond Our World | Interactive solar system explorer featuring cinematic planet journeys, spacecraft flight, surface expeditions and a Canvas fallback. | HTML5, CSS3, JavaScript, Three.js, WebGL, GLSL, Canvas 2D, Web Audio API | [Live demo](https://wardasanam.github.io/orbit-beyond-our-world/) · [Source](https://github.com/wardasanam/orbit-beyond-our-world) |
 
 Some storefronts use simulated checkout; optional backend features require configuration.
 
