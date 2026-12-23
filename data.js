@@ -1,7 +1,7 @@
 const projects = [
   {title:'BloomCraft',slug:'bloomcraft',type:'React · Creative tools',summary:'A digital flower studio for creating personalized virtual bouquets and meaningful gifts.',description:'A browser-based creative studio with an interactive flower catalog, customizable bouquet arrangements, wrappers, ribbons and notes, recipient previews and share/export tools. Creations can be saved locally and shared through compressed links. Optional hosted media and scheduled delivery require a configured backend.',tech:'React, Vite, Tailwind CSS, Lucide React',focus:'Interactive SVG design, bouquet composition, client-side storage, gift sharing',theme:'bloomcraft',color:'#d9b7c1',hi:'#b67391',bg:'#674557',window:'#493745',text:'#fff1f4'},
   {title:'LOFI — The Quiet Room',slug:'lofi-the-quiet-room',site:'https://lofi-the-quiet-room.ward-4261.chatgpt.site/',type:'Three.js · Productivity',summary:'An immersive study sanctuary with realistic weather, synchronized ambient sound and interactive focus tools.',description:'Explore eight themed study spaces with interactive 3D navigation on WebGL-capable devices and a photorealistic cinematic view with responsive layouts. Six weather presets update the outdoor view, lighting and ambient audio in sync. A customizable sound mixer, focus timer, stopwatch, tasks, planner, journal, reading tracker and unlockable rooms support study routines, with progress saved locally in the browser.',tech:'JavaScript, Three.js, WebGL, GSAP, HTML5 Canvas, Web Audio API, Tailwind CSS',focus:'Interactive 3D and cinematic environments, weather-responsive rendering, synchronized audio, productivity tools and responsive design',theme:'lofi',color:'#b8adc3',hi:'#87759e',bg:'#4a385b',window:'#271e36',text:'#f8d3a3'},
-  {title:'Spill the Tea',slug:'spill-the-tea',type:'React · Community',summary:'A playful anonymous confession platform with reactions and time-limited posts.',description:'An anonymous community platform where users can share confessions, react and see a timeline evolve in real time before posts expire after 24 hours.',tech:'React · JavaScript',focus:'Community interaction, real-time feed, ephemeral content',theme:'tea',color:'#b1c69b',hi:'#829966',bg:'#405939',window:'#3a5036',text:'#f0eac9'},
+  {title:'Spill the Tea',slug:'spill-the-tea',type:'3D WebGL · Community',summary:'An immersive confession café with freely explorable 3D rooms and anonymous, time-limited stories.',description:'Explore the atmospheric café, read pinned anonymous confessions, react, vote in polls and write personal secrets. Mouse, keyboard and touch movement controls connect a 3D environment with a responsive social feed. The public demo uses browser-local storage.',tech:'React · Three.js · WebGL · Vite · Tailwind CSS',focus:'3D navigation, cinematic lighting, interactive confession wall, accessible lite mode',theme:'tea',color:'#b1c69b',hi:'#829966',bg:'#405939',window:'#3a5036',text:'#f0eac9'},
   {title:'Aurela Nails',slug:'aurela-nails',type:'WebGL · E-commerce',summary:'A luxury nail lacquer storefront with an animated product lineup and an interactive virtual manicure.',description:'Aurella is a front-end beauty storefront featuring six nail lacquer shades, a cinematic zoom into a manicure preview, real-time color switching, an interactive collection and a locally saved shopping bag. The experience uses WebGL for nail rendering with a Canvas fallback; checkout is a demonstration only.',tech:'HTML5, CSS3, JavaScript, WebGL, Canvas, Web Animations API',focus:'Cinematic product transitions, virtual shade previews, responsive e-commerce, local shopping bag',theme:'aurela',color:'#e4b7c1',hi:'#b57083',bg:'#834355',window:'#542239',text:'#fff1ed'},
   {title:'FORMÉ STUDIO',slug:'forme-studio',type:'React · Fashion e-commerce',summary:'An interactive streetwear showroom where shoppers can explore complete looks or browse individual pieces on a clothing rail.',description:'I built a swipeable lookbook that brings each outfit into focus as the models move along a curved path. Shoppers can pull a garment forward from the rail, inspect the fabric, select a size and try the demo checkout. The wishlist and bag persist between visits in local storage.',tech:'React, Vite, Tailwind CSS, Framer Motion, Lucide React, Web Animations API',focus:'Touch navigation, depth-based animation, product transitions and shopping interactions',theme:'forme',color:'#c7c2b5',hi:'#989d83',bg:'#535b4f',window:'#30382e',text:'#fffaf0'},
   {title:'VANTA',slug:'vanta',type:'Three.js · E-commerce',summary:'A 3D sneaker showroom where visitors can browse an illuminated sneaker wall and inspect each shoe from every angle.',description:'I built a virtual sneaker wall with 12 product concepts. Select a pair to bring it into the spotlight, rotate it, switch colorways and compare the side, heel and sole. The store includes search, category filters, a wishlist, size selection and a shopping bag with simulated checkout.',tech:'React, Three.js, WebGL, Vite, Tailwind CSS, Lucide React',focus:'Interactive 3D rendering, real-time material changes, touch controls and product navigation',theme:'vanta',color:'#f4a16d',hi:'#ff752b',bg:'#543525',window:'#201c1a',text:'#fff4eb'}
@@ -138,25 +138,25 @@ const galleryScreens = {
   "spill-the-tea": [
     [
       "spill-the-tea.jpg",
-      "Live feed · Cyber Acid theme",
+      "Previous version · Cyber Acid feed",
       1363,
       936
     ],
     [
       "spill-the-tea-2.jpg",
-      "Animated sticker library",
+      "Previous version · Animated sticker library",
       1363,
       936
     ],
     [
       "spill-the-tea-3.jpg",
-      "Poll creator · unpublished sample",
+      "Previous version · Poll creator",
       1363,
       936
     ],
     [
       "spill-the-tea-4.jpg",
-      "Trending feed · Anime Lo-Fi theme",
+      "Previous version · Anime Lo-Fi feed",
       1363,
       936
     ]
