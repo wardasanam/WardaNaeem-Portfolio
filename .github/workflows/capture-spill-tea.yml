@@ -34,7 +34,7 @@ jobs:
           const path=require('node:path');
           (async()=>{
             const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-            const page=await browser.newPage({viewport:{width:1363,height:936},deviceScaleFactor:1});
+            const page=await browser.newPage({viewport:{width:1363,height:936},deviceScaleFactor:1,reducedMotion:'reduce'});
             page.on('pageerror',e=>console.log('Page error:',e.message));
             page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,200))});
             await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
@@ -44,19 +44,19 @@ jobs:
             if(!webgl||await page.getByText('Café Lounge (Lite Mode)',{exact:true}).isVisible())throw new Error('Real 3D view unavailable');
             const out=path.join(process.env.GITHUB_WORKSPACE,'assets');
             const shot=async n=>{await page.screenshot({path:path.join(out,'spill-tea-v3-'+n+'.jpg'),type:'jpeg',quality:90}); console.log('Captured',n)};
-            await shot('intro');
+            // Keep the already verified intro from the first capture.
             await page.getByRole('button',{name:'Skip Intro →'}).click();
             await page.getByRole('heading',{name:'SPILL THE TEA',exact:true}).waitFor();
             await page.keyboard.press('Escape');
-            await page.waitForTimeout(3500);
+            await page.mouse.move(20,90);
+            await page.waitForTimeout(9000);
             await shot('cafe');
             await page.getByRole('button',{name:'Confession Wall',exact:true}).click();
             await page.getByText('Interactive 3D Confession Wall',{exact:true}).waitFor();
-            await page.waitForTimeout(3500);
+            await page.mouse.move(20,90);
+            await page.waitForTimeout(9000);
             await shot('wall');
-            await page.getByRole('button',{name:'Private Booth',exact:true}).click();
-            await page.waitForTimeout(2500);
-            await shot('booth');
+            // Keep the already verified composer shot from the first capture.
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
