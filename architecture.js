@@ -8,6 +8,8 @@ function decorate(k,i){
  const glass=mat({color:'#a7c7d5',transparent:true,opacity:.12,metalness:.7,roughness:.12,depthWrite:false});
  const noPick=o=>{o.raycast=()=>{};return o};
  // Architectural portals, recessed coves, floor joints and metal inlay.
+ // The gallery is intentionally column-free: its displays need clear sightlines.
+ if(i!==2){
  for(const x of[-5.8,5.8]){
   box(g,.28,4.8,.4,stone,x,2.4,-3.3);
   box(g,.28,4.8,.4,stone,x,2.4,-10.7);
@@ -16,9 +18,24 @@ function decorate(k,i){
  }
  if(i!==6){for(const z of[-2.8,-10.6]){box(g,12,.25,.35,stone,0,4.82,z);box(g,11.4,.025,.06,accent,0,4.68,z)}}
  for(let z=-2;z>-12;z-=2){noPick(box(g,12,.008,.012,stone,0,.008,z))}
- if(i===2){ // gallery's central, wide exhibition screen
-  for(const x of[-5,5]){box(g,.3,3.8,.35,gold,x,1.9,-8.6);box(g,.04,3.65,.03,accent,x,1.9,-8.39)}
-  box(g,9.8,.08,.28,gold,0,.17,-8.6);
+ }else{
+  // Flush, curved brass and warm-light ribbons echo the exhibition wall.
+  // All decorative gallery geometry sits at the floor or ceiling, not in front of a screen.
+  const cz=-5.8, start=Math.PI/2-1.42, sweep=2.84;
+  const ribbon=(radius,width,y,material,ceiling=false)=>{
+   const mesh=new T.Mesh(new T.RingGeometry(radius-width/2,radius+width/2,112,1,start,sweep),material);
+   mesh.rotation.x=ceiling?Math.PI/2:-Math.PI/2;
+   // RingGeometry faces down on the ceiling; mirror the sector to follow the same wall.
+   if(ceiling)mesh.rotation.z=Math.PI;
+   mesh.position.set(0,y,cz);g.add(mesh);noPick(mesh);
+   return mesh;
+  };
+  const inlay=mat({color:'#b79867',metalness:.78,roughness:.36});
+  const light=new T.MeshBasicMaterial({color:'#ffe5b5',toneMapped:false});
+  ribbon(5.74,.048,.013,inlay);
+  ribbon(5.60,.022,.014,light);
+  ribbon(6.12,.045,4.994,inlay,true);
+  ribbon(5.99,.052,4.993,light,true);
  }
  if(i===3){for(let j=0;j<6;j++){const a=j*Math.PI/3;const x=4.8*Math.sin(a),z=-7+3.1*Math.cos(a);box(g,.62,.48,.62,stone,x,.24,z);const mesh=new T.Mesh(new T.OctahedronGeometry(.32,0),mat({color:colors[i],metalness:.8,roughness:.15,emissive:'#123f55'}));mesh.position.set(x,.96,z);g.add(mesh);spin.push(mesh)}}
  if(i===5){for(let j=0;j<9;j++){const x=-5.4+j*1.35;box(g,.13,4.5,.18,gold,x,2.25,-11.6)}}
