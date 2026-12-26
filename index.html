@@ -1,14 +1,238 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta name="google-site-verification" content="Lmf_MnzTJ2pngRfEy1PunTA3Qd35Zc_mB3MFoxfcVNU" />
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>warda-portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="Lmf_MnzTJ2pngRfEy1PunTA3Qd35Zc_mB3MFoxfcVNU">
+<meta name="portfolio-version" content="creative-elevator-architectural-20261226">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Warda Naeem — The Creative Elevator</title>
+<meta name="keywords" content="Portfolio of Warda Naeem, a front-end developer in Cologne. Visitors ride a 3D elevator through seven floors with projects, skills, experience, education and contact details, or switch to a quick view.">
+<meta property="og:title" content="Warda Naeem, The Creative Elevator">
+<meta property="og:description" content="Front-end developer and creative technologist in Cologne.">
+
+<meta name="description" content="Warda Naeem, front-end developer in Cologne. Ride a 3D elevator through projects, skills and experience.">
+<meta property="og:image" content="assets/lobby.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23100d0b'/><text x='16' y='23' font-size='22' font-family='serif' text-anchor='middle' fill='%23e4c28e'>W</text></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--black:#100d0b;--wood:#3a2416;--gold:#c9ae7c;--ivory:#f3ecdf;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}html,body{height:100%;margin:0}
+body{background:var(--black);color:var(--ivory);font:300 16px/1.6 Jost,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.1;margin:0 0 .5em}h1{font-size:clamp(2.6rem,9vw,5rem)}h2{font-size:2.2rem}
+a{color:var(--gold)}canvas#c{position:fixed;inset:0;touch-action:none}
+button,.btn,input,textarea{font:inherit;color:var(--ivory);background:#1c1612e6;border:1px solid var(--gold);padding:.45em .9em;border-radius:2px}
+button,.btn{cursor:pointer;text-decoration:none;display:inline-block}button:hover,.btn:hover,button.on{background:var(--gold);color:var(--black)}
+:focus-visible{outline:3px solid var(--ivory)}
+input,textarea{width:100%;margin:.25em 0;cursor:text}
+nav{position:fixed;z-index:7;top:env(safe-area-inset-top,0);left:0;right:0;display:flex;gap:6px;overflow-x:auto;padding:8px;white-space:nowrap}
+#panel{position:fixed;z-index:4;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100% - 16px));max-height:40%;overflow:auto;background:#140f0cee;border-top:2px solid var(--gold);padding:14px 18px}
+#panel.min{max-height:52px;overflow:hidden}
+section{display:none}section.cur{display:block}
+#pad{position:fixed;z-index:4;right:8px;top:56px;display:grid;gap:6px}
+#ind{position:fixed;z-index:4;left:8px;top:56px;font:600 2rem 'Cormorant Garamond',serif;color:var(--gold)}
+#intro{position:fixed;z-index:6;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:24px 16px 48px;background:linear-gradient(transparent 35%,#100d0bee)}
+#detail{position:fixed;z-index:7;inset:0;overflow:auto;background:#100d0bf7;padding:64px max(20px,calc(50% - 340px))}
+.slot{border:1px dashed var(--gold);padding:36px 12px;text-align:center;margin:12px 0}
+article{border-top:1px solid #c9ae7c55;padding:12px 0}
+[hidden]{display:none!important}
+body.quick{overflow:auto;height:auto}
+.quick canvas#c,.quick #pad,.quick #ind,.quick #intro{display:none}
+.quick #panel{position:static;width:auto;max-width:760px;max-height:none;margin:0 auto;padding:70px 20px;background:none;border:0}
+.quick section{display:block;margin-bottom:56px}.quick #toggle,.quick #walk{display:none}
+@media print{nav,#intro{display:none}body,body.quick{color:#000;background:#fff;overflow:visible}section{display:block}}
+#joy{position:fixed;z-index:3;right:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:90px;height:90px;border:1px solid var(--gold);border-radius:50%;background:#0006;touch-action:none}#joy i{display:block;width:40px;height:40px;margin:24px;border-radius:50%;background:var(--gold)}.quick #joy{display:none}body{touch-action:manipulation;overscroll-behavior:none}
+</style><link rel="stylesheet" href="v3.css?v=ce20261226"><link rel="stylesheet" href="signature.css?v=ce20261226"></head><body>
+<canvas id="c" aria-label="3D elevator and floors. Drag to look around, use arrow keys to move."></canvas>
+<header id="hud"><a class="wordmark" href="#lobby">WARDA<span>NAEEM</span><small>CREATIVE ELEVATOR</small></a><div class="top-actions"><button id="snd" aria-pressed="false">Sound off</button><button id="quick">Recruiter view</button></div></header>
+<nav id="nav" aria-label="Choose a floor"><div class="nav-title"><span>FLOOR DIRECTORY</span><span id="direction">READY</span></div></nav>
+<div id="status" role="status"><span id="floorName">Lobby</span><span id="movement">Ready</span></div>
+<div class="controls"><button id="walk">Enter elevator</button><button id="look">View buttons</button><button id="explore-floor">Explore floor</button></div>
+<div id="hint">Drag to look · WASD / joystick to move</div>
+<div id="ind" aria-live="polite">G</div>
+<div id="joy" aria-label="Movement joystick"><i></i></div>
+<div id="intro"><div class="intro-copy"><h1>Warda Naeem</h1><p>Front-end developer in Cologne</p><div class="intro-actions"><button id="enter" class="primary">Call the elevator</button><button id="skip">Enter cabin</button></div></div></div>
+<main id="panel"><button id="toggle" aria-expanded="false">Floor guide <span id="guideIcon">+</span></button>
+<section id="lobby"><h2>Warda Naeem</h2><p>I build digital experiences that go beyond the ordinary.</p><p>Front-End Developer, creative web experiences and interactive 3D websites.</p><p><button data-go="2">Explore My Projects</button> <button data-go="5">View Résumé</button> <button data-go="6">Get in Touch</button></p></section>
+<section id="about"><h2>About me</h2><article><h3>Who I am</h3><p>I am a front-end developer and creative technologist in Cologne, passionate about turning ideas into visually engaging, interactive digital experiences. I combine technical development with creative design to build websites that are functional, responsive and memorable.</p><p>I am currently pursuing my Master’s degree in Computer Science at Julius-Maximilians-Universität Würzburg.</p></article><article><h3>My background</h3><p>I have professional experience in front-end development, website management and freelance web development: building responsive interfaces, managing website content, developing interactive applications and implementing modern web technologies.</p></article><article><h3>What I do</h3><ul><li>Creative front-end development</li><li>Interactive 3D websites, WebGL and Three.js</li><li>React applications</li><li>Responsive web design</li><li>E-commerce experiences</li><li>Cinematic web animations</li><li>UI implementation</li><li>Website content management</li></ul></article><article><h3>My philosophy</h3><p>Websites should be more than static pages. They should create meaningful experiences through thoughtful design, intuitive interactions, storytelling and modern technology.</p><p>What makes me different: I combine computer science knowledge, front-end development and creative experimentation to go beyond conventional layouts.</p></article><article><h3>Exploring now</h3><ul><li>Immersive WebGL environments</li><li>Advanced Three.js development</li><li>Interactive storytelling</li><li>Realistic 3D product experiences</li><li>Creative motion design</li></ul><p>Languages: English, Urdu, German (beginner).</p></article><p><button data-go="5">View my résumé</button> <button data-go="2">Explore my projects</button> <button data-go="6">Contact me</button> <a class="btn" href="https://github.com/wardasanam" target="_blank" rel="noopener">GitHub</a> <a class="btn" href="https://www.linkedin.com/in/wardanaeem2/" target="_blank" rel="noopener">LinkedIn</a></p></section>
+<section id="projects"><h2>Projects</h2><p>Explore ten projects. Tap a display in the gallery or open a case study below.</p><div id="list"></div></section>
+<section id="skills"><h2>Technical skills</h2><h3>Front-end</h3><p>HTML5, CSS3, JavaScript, TypeScript, React, Tailwind CSS, Bootstrap</p><h3>Creative development</h3><p>Three.js, WebGL, Framer Motion, interactive animations, responsive design</p><h3>Backend and data</h3><p>Firebase, REST APIs, basic PHP</p><h3>Tools</h3><p>Git, GitHub, Vite, Figma, Vercel, WordPress, TYPO3</p></section>
+<section id="experience"><h2>Professional experience</h2><article><h3>Front-End Developer, Zelantic, Würzburg</h3><p>Front-end development, interactive web applications and UI implementation.</p></article><article><h3>Website Management, Julius-Maximilians-Universität Würzburg</h3><p>Website content management, TYPO3 and SEO-related work.</p></article><article><h3>Freelance Web Developer</h3><p>Custom websites, responsive interfaces and creative digital solutions.</p></article></section>
+<section id="education"><h2>Education and résumé</h2><article><h3>Master’s in Computer Science</h3><p>Julius-Maximilians-Universität Würzburg (currently studying)</p></article><article><h3>Bachelor’s in Information Technology</h3><p>Arid Agriculture University</p></article><p>Front-end developer in Cologne building responsive and interactive web experiences.</p><button id="quick-resume">View résumé</button><div id="quick-folio" hidden></div></section>
+<section id="rooftop"><h2>Let’s build something extraordinary.</h2><p>Email: wardanaeem2@gmail.com<br><a href="https://github.com/wardasanam" target="_blank" rel="noopener">GitHub</a> and <a href="https://www.linkedin.com/in/wardanaeem2/" target="_blank" rel="noopener">LinkedIn</a></p>
+<input id="n" aria-label="Name" placeholder="Name"><input id="e" type="email" aria-label="Email" placeholder="Email"><input id="s" aria-label="Subject" placeholder="Subject"><textarea id="m" rows="3" aria-label="Message" placeholder="Message"></textarea>
+<p><a class="btn" id="mail" href="mailto:wardanaeem2@gmail.com" target="_blank">Open in email app</a><br><small>This prepares a draft. Nothing is sent until you send it from your email app.</small></p></section>
+</main>
+<div id="detail" role="dialog" aria-modal="true" aria-labelledby="dt" hidden></div>
+<script src="data.js?v=ce20261226"></script><script src="rooms.js?v=ce20261226"></script><script src="fallback.js?v=ce20261226"></script><script src="three.min.js?v=ce20261226"></script><script src="architecture.js?v=ce20261226"></script><script src="signature.js?v=ce20261226"></script>
+<script>
+const $=id=>document.getElementById(id),body=document.body,secs=[...document.querySelectorAll('section')];
+// Project data: add a line to add a project
+const P=projects.map(p=>[p.slug,p.title,p.summary,p.site,p.color,p]);
+const N=['G','1','2','3','4','5','6'],NM=['Lobby','About','Projects','Skills','Experience','Education','Contact'];
+const requestedHash=location.hash.slice(1);let floor=0,busy=false,sound=false,ac,three=false,show=()=>{},ride=async i=>setFloor(i),focusOn=()=>{};
+function setFloor(i){floor=i;$('floorName').textContent=NM[i];secs.forEach((s,j)=>s.classList.toggle('cur',i==j));$('ind').textContent=N[i];[...document.querySelectorAll('[data-f]')].forEach(b=>b.classList.toggle('on',b.dataset.f==i));show(i);try{history.replaceState(0,'','#'+secs[i].id)}catch(e){}}
+function open(i){i=(i+P.length)%P.length;const p=P[i][5],d=$('detail');d.hidden=false;d.innerHTML=`<div class="case-head"><div class="eyebrow">${p.type}</div><h2 id="dt">${p.title}</h2><p class="lead">${p.summary}</p><div class="case-links"><a class="btn primary" href="${p.site}" target="_blank" rel="noopener">Live demo</a><a class="btn" href="${p.repo}" target="_blank" rel="noopener">Source code</a></div></div><div class="case-gallery">${galleryScreens[p.slug].map(([f,c,w,h])=>`<figure><a href="assets/${f}" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/${f}" onerror="this.onerror=null;this.src='https://wardasanam.github.io/WardaNaeem-Portfolio/assets/${f}'" alt="${c}" width="${w}" height="${h}"></a><figcaption>${c}</figcaption></figure>`).join('')}</div><div class="case-copy"><h3>Project overview</h3><p>${p.description}</p><h3>Development focus</h3><p>${p.focus}</p><h3>Technology</h3><div class="chips">${p.tech.split(/,|·/).map(x=>`<span>${x.trim()}</span>`).join('')}</div><div class="case-links"><button id="pv">Previous</button><button id="nx">Next project</button><button id="cl">Close case study</button></div></div><button id="closeTop" aria-label="Close case study">×</button>`;$('pv').onclick=()=>open(i-1);$('nx').onclick=()=>open(i+1);$('cl').onclick=$('closeTop').onclick=close;d.scrollTop=0;$('closeTop').focus();try{history.replaceState(0,'','#'+p.slug)}catch(e){}}
+function card(k){const d=$('detail');d.hidden=false;d.innerHTML=document.querySelectorAll('#about article')[k].innerHTML.replace('<h3>','<h2 id="dt">').replace('</h3>','</h2>')+'<button id="cl">Back to studio</button>';$('cl').onclick=close;$('cl').focus()}
+function close(){$('detail').hidden=true;focusOn();setFloor(floor);$('toggle').focus()}
+P.forEach((p,i)=>{const a=document.createElement('article'),f=galleryScreens[p[0]][0][0];a.className='project-card';a.innerHTML=`<img loading="lazy" src="assets/${f}" alt="${p[1]} screenshot" onerror="this.onerror=null;this.src='https://wardasanam.github.io/WardaNaeem-Portfolio/assets/${f}'"><div><small>${p[5].type}</small><h3>${p[1]}</h3><p>${p[2]}</p><button>Case study</button> <a href="${p[3]}" target="_blank" rel="noopener">Live demo</a></div>`;a.querySelector('button').onclick=()=>open(i);$('list').append(a)});
+$('experience').innerHTML='<h2>Career journey</h2>'+experience.map(e=>`<article><div class="eyebrow">${e.period}</div><h3>${e.title}</h3><strong>${e.organisation}</strong><p>${e.description}</p></article>`).join('');
+$('education').querySelectorAll('article').forEach((a,i)=>a.innerHTML=`<div class="eyebrow">${education[i].period}</div><h3>${education[i].title}</h3><p>${education[i].organisation}</p>`);
+$('skills').insertAdjacentHTML('beforeend','<div class="chips">'+skills.map(s=>'<span>'+s+'</span>').join('')+'</div>');
+NM.forEach((n,i)=>{const b=document.createElement('button');b.innerHTML=`<span class="floor-n">${N[i]}</span><span>${n}</span>`;b.dataset.f=i;b.setAttribute('aria-label',n+' — floor '+N[i]);b.onclick=()=>{$('intro').hidden=true;if(body.classList.contains('quick')){document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));secs[i].scrollIntoView({behavior:'smooth'})}else ride(i)};$('nav').append(b)});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>body.classList.contains('quick')?secs[+b.dataset.go].scrollIntoView():ride(+b.dataset.go));
+$('quick').onclick=()=>{const q=body.classList.toggle('quick');$('quick').textContent=q?'Return to elevator':'Recruiter view';$('quick').hidden=false;if(!q){document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',+x.dataset.f===floor));$('panel').classList.add('min');$('guideIcon').textContent='+';$('toggle').setAttribute('aria-expanded','false')}else{$('panel').classList.remove('min');$('guideIcon').textContent='−';$('toggle').setAttribute('aria-expanded','true')}};
+$('toggle').onclick=()=>{const min=$('panel').classList.toggle('min');$('toggle').setAttribute('aria-expanded',!min);$('guideIcon').textContent=min?'+':'−'};
+$('quick-resume').onclick=()=>{const r=$('quick-folio');r.hidden=false;installSurface(r,5);r.querySelector('[data-resume]').click()};
+const clips={};function playCue(name){if(!sound)return;try{const a=clips[name]||(clips[name]=new Audio('assets/'+name+'.wav'));a.currentTime=0;a.volume=.55;a.play().catch(()=>{})}catch(e){}}
+$('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound);if(sound)playCue('chime')};
+function tone(f,d){if(!sound)return;if(f===880){playCue('chime');return}try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume().catch(()=>{});const o=ac.createOscillator(),g=ac.createGain(),now=ac.currentTime;o.type=f<300?'triangle':'sine';o.frequency.setValueAtTime(f,now);o.frequency.exponentialRampToValueAtTime(Math.max(35,f*.56),now+Math.max(.05,d));g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(f<300 ? .045 : .018,now+.025);g.gain.exponentialRampToValueAtTime(.0001,now+Math.max(.06,d));o.connect(g);g.connect(ac.destination);o.start(now);o.stop(now+Math.max(.06,d)+.04)}catch(_){}}
+['n','e','s','m'].forEach(k=>$(k).oninput=()=>$('mail').href=`mailto:wardanaeem2@gmail.com?subject=${encodeURIComponent($('s').value)}&body=${encodeURIComponent($('m').value+'\n\n'+$('n').value+' '+$('e').value)}`);
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('detail').hidden)close()});
+
+try{
+const probe=document.createElement('canvas');if(new URLSearchParams(location.search).get('mode')==='cinematic')throw new Error('Cinematic mode selected');if(!probe.getContext('webgl2')&&!probe.getContext('webgl'))throw new Error('GPU unavailable; using cinematic experience');
+const T=THREE,R=new T.WebGLRenderer({canvas:$('c'),antialias:true});three=true;
+R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.25:1.75));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1;R.outputColorSpace=T.SRGBColorSpace;
+const S=new T.Scene(),C=new T.PerspectiveCamera(68,1,.1,200);C.rotation.order='YXZ';
+const tex=(w,h,fn,srgb=true)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);if(srgb)t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
+const veins=(base,line,n,straight)=>tex(1024,1024,(x,w,h)=>{x.fillStyle=base;x.fillRect(0,0,w,h);x.strokeStyle=line;for(let i=0;i<n;i++){let px=Math.random()*w,py=straight?0:Math.random()*h;x.globalAlpha=Math.random()*.4;x.lineWidth=Math.random()*3;x.beginPath();x.moveTo(px,py);for(let k=0;k<12;k++){px+=(Math.random()-.5)*(straight?14:120);py+=straight?100:(Math.random()-.3)*90;x.lineTo(px,py)}x.stroke()}});
+const env=tex(512,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#8a7458');g.addColorStop(.5,'#3a2c22');g.addColorStop(1,'#100c0a');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='#fff3da';for(let i=0;i<6;i++)x.fillRect(i*90+20,30,30,18)});env.mapping=T.EquirectangularReflectionMapping;const pmrem=new T.PMREMGenerator(R);S.environment=pmrem.fromEquirectangular(env).texture;pmrem.dispose();
+const mat=o=>new T.MeshStandardMaterial(o);
+const wood=mat({map:veins('#3a2214','#150a05',260,true),roughness:.45}),marble=mat({map:veins('#141112','#d9d0c2',45),roughness:.24,metalness:.12}),gold=mat({color:'#c9ae7c',metalness:1,roughness:.3}),dark=mat({color:'#211915',roughness:.6}),green=mat({color:'#2f4a30',roughness:.9});
+const box=(g,w,h,d,m,x,y,z)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o};
+const blob=tex(128,128,x=>{const g=x.createRadialGradient(64,64,8,64,64,64);g.addColorStop(0,'#000c');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,0,128,128)}),soft=new T.MeshBasicMaterial({map:blob,transparent:true,depthWrite:false}),shade=(g,x,z,w,d)=>{const m=new T.Mesh(new T.PlaneGeometry(w,d),soft);m.rotation.x=-Math.PI/2;m.position.set(x,.012,z);g.add(m)};
+const sign=(g,lines,w,h,x,y,z,col='#2b2118',bg)=>{const draw=(c,W,H)=>{c.clearRect(0,0,W,H);if(bg){c.fillStyle=bg;c.fillRect(0,0,W,H)}c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';lines.forEach((l,i)=>{c.font=`${i&&!lines.big?52:104}px 'Cormorant Garamond',serif`;c.fillText(l,W/2,H*(i+1)/(lines.length+1),W-40)})};const t=tex(1024,Math.round(1024*h/w),draw);document.fonts.load("104px 'Cormorant Garamond'").then(()=>{const cv=t.image;draw(cv.getContext('2d'),cv.width,cv.height);t.needsUpdate=true}).catch(()=>{});const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t,transparent:!bg,toneMapped:false}));m.position.set(x,y,z);m.userData.own=1;g.add(m);return m};
+const city=night=>tex(1024,1024,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,night?'#171c38':'#6d86a8');g.addColorStop(1,'#e59a63');x.fillStyle=g;x.fillRect(0,0,w,h);for(let i=0;i<70;i++){const bw=30+Math.random()*60,bh=120+Math.random()*420,bx=Math.random()*w;x.fillStyle='#1b1a22';x.fillRect(bx,h-bh,bw,bh);x.fillStyle='#ffd58a';for(let k=0;k<bh/14;k++)if(Math.random()<.4)x.fillRect(bx+6+Math.random()*(bw-14),h-bh+k*14,5,7)}});
+S.add(new T.HemisphereLight('#ffffff','#8a7a6a',1.9));
+const lamp=new T.PointLight('#ffd9a0',40);lamp.position.set(0,3.6,2);S.add(lamp);const roomL=new T.PointLight('#fff4e6',60);roomL.position.set(0,4.4,-6);S.add(roomL);
+let screens=[],state='idle',gap=0,v=0,dest=null,done,queue=[],hum,hg;
+const H=5.2,E=new T.Group(),wait=ms=>new Promise(r=>setTimeout(r,ms));S.add(E);E.add(lamp);
+const bg=tex(8,256,x=>{const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#27365c');g.addColorStop(1,'#e8a070');x.fillStyle=g;x.fillRect(0,0,8,256)});S.background=bg;
+const steel=mat({map:veins('#c4c7ca','#70757a',500,true),metalness:1,roughness:.32}),glow=new T.MeshBasicMaterial({color:'#ffe6bd'}),clear=mat({color:'#9fc0d8',transparent:true,opacity:.07,roughness:0,metalness:.6,depthWrite:false});
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;const tw=(ms,fn)=>new Promise(r=>{if(calm)ms=Math.min(ms,250);let t0;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/ms);fn(k*k*(3-2*k));k<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
+// Cab
+box(E,4.2,.12,4,marble,0,-.06,2);box(E,4.2,.1,4,dark,0,3.85,2);for(let z=.45;z<4;z+=.7){box(E,4.0,.015,.022,gold,0,.009,z)};for(const x of[-2.04,2.04])for(let z=.2;z<4;z+=.95){box(E,.026,3.5,.024,gold,x,1.9,z)};
+for(const x of[-2.1,2.1])box(E,.1,3.8,4,wood,x,1.9,2);
+box(E,.02,2.2,2,mat({color:'#dfe6ea',metalness:1,roughness:.02}),-2.03,1.9,2);
+box(E,4.2,3.8,.02,clear,0,1.9,4);
+for(const x of[-2,-.7,.7,2])box(E,.07,3.8,.08,steel,x,1.9,4);
+for(const x of[-1.9,1.9])box(E,.07,.07,3.6,steel,x,.55,2.1);box(E,3.9,.07,.07,steel,0,.55,3.9);
+for(const x of[-1,1])for(const z of[1,3])box(E,.3,.02,.3,glow,x,3.79,z);
+for(const s of[-1,1])box(E,1,3.8,.06,steel,s*1.6,1.9,.04);box(E,2.2,.8,.06,steel,0,3.4,.04);
+const doors=[-1,1].map(s=>box(E,1.1,3,.05,steel,s*.55,1.5,-.04));
+// Floor display, driven by the real cab height
+const dc=document.createElement('canvas');dc.width=512;dc.height=128;const dt=new T.CanvasTexture(dc),dm=new T.MeshBasicMaterial({map:dt}),dg=new T.PlaneGeometry(1.4,.35);let shown;
+const screenAt=(g,z,ry)=>{const m=new T.Mesh(dg,dm);m.position.set(0,3.3,z);m.rotation.y=ry;g.add(m)};screenAt(E,.08,0);
+const disp=()=>{const s=N[Math.round(E.position.y/H)]+(dest==null?'':(dest*H>E.position.y?'  ▲  ':'  ▼  ')+'to '+N[dest]);if(s==shown)return;shown=s;const c=dc.getContext('2d');c.fillStyle='#080605';c.fillRect(0,0,512,128);c.fillStyle='#ffb84d';c.font='500 76px Jost,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(s,256,68);dt.needsUpdate=true};
+// Physical buttons
+const hits=[],lit={};
+const button=(g,label,x,y,z,ry,act)=>{const b=new T.Group();b.position.set(x,y,z);b.rotation.y=ry;g.add(b);const cap=new T.Mesh(new T.CylinderGeometry(.1,.1,.06,32),steel);cap.rotation.x=Math.PI/2;b.add(cap);const ring=new T.Mesh(new T.TorusGeometry(.115,.014,8,32),mat({color:'#777',metalness:1,roughness:.3}));ring.position.z=.03;b.add(ring);const l=new T.Mesh(new T.CircleGeometry(.085,32),new T.MeshBasicMaterial({map:tex(128,128,c=>{c.fillStyle='#181412';c.fillRect(0,0,128,128);c.fillStyle='#fff';c.font='500 58px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(label,64,68)})}));l.position.z=.032;b.add(l);
+b.userData.act=()=>{tone(1300,.06);const p=b.position.clone();b.translateZ(-.035);setTimeout(()=>b.position.copy(p),160);act()};b.userData.ring=ring;hits.push(b);return b};
+const light=(b,on)=>b.userData.ring.material.emissive.set(on?'#ffa62b':'#000');
+const plate=box(E,.03,1.9,.8,steel,2.03,1.55,.75);
+[['5',0,0],['6',0,1],['3',1,0],['4',1,1],['1',2,0],['2',2,1],['G',3,0]].forEach(([n,r,c])=>lit[N.indexOf(n)]=button(E,n,1.99,2.3-r*.3,.57+c*.36,-Math.PI/2,()=>press(N.indexOf(n))));
+button(E,'⌂',1.99,1.4,.93,-Math.PI/2,()=>press(0));
+button(E,'◀▶',1.99,1.05,.93,-Math.PI/2,()=>{if(!busy)doorsTo(1)});
+button(E,'▶◀',1.99,1.05,.57,-Math.PI/2,()=>{if(!busy&&pos.z>.75)doorsTo(0)});
+button(E,'🔔',1.99,.75,.75,-Math.PI/2,()=>{tone(990,1.2);tone(740,1.2)});
+plate.userData.act=()=>{if(pos.z>0)move(new T.Vector3(.5,1.7,1),-Math.PI/2,800)};hits.push(plate);
+// Building, shaft and city, all in one coordinate system
+const build=i=>{const room=new T.Group();
+const g=room,roof=i==6;roomL.color.set('#fff4e6');
+const wc=['#e8dfcf','#dfe3da','#eeeae3','#17283f','#d8c3ad','#d9ccb4'][i],fc=['#d9d0c0','#b08a62','#bdb5aa','#26384f','#9a8e82','#8a6444'][i];
+box(g,14,.1,13,roof?wood:mat({color:fc,roughness:.16,metalness:.2}),0,-.06,-6.5);
+if(!roof){const w=mat({color:wc,roughness:.9});box(g,14,5,.2,w,0,2.5,-13);box(g,.2,5,13,w,-7,2.5,-6.5);box(g,.2,5,13,w,7,2.5,-6.5);box(g,14,.1,13,w,0,5.05,-6.5);
+const sky=new T.MeshBasicMaterial({color:'#fffaf0',toneMapped:false});box(g,7,.03,4.5,sky,0,4.98,-7);for(let x=-2.3;x<=2.4;x+=2.3)box(g,.06,.08,4.5,w,x,4.95,-7);for(const x of[-6.86,6.86])box(g,.03,.04,12.6,sky,x,.12,-6.5)}
+const plant=(x,z)=>{shade(g,x,z,1.6,1.6);box(g,.6,.7,.6,marble,x,.35,z);for(let k=0;k<9;k++){const l=new T.Mesh(new T.IcosahedronGeometry(.3,1),green);l.position.set(x+Math.sin(k*2)*.3,1+k*.12,z+Math.cos(k*2)*.3);g.add(l)}};
+const shelf=x=>{for(let y=.3;y<4.5;y+=.75){box(g,.6,.08,7,wood,x,y,-7);for(let z=-10.3;z<-3.6;z+=.35){const h=.35+Math.random()*.25;box(g,.4,h,.12,Math.random()<.2?gold:Math.random()<.5?green:dark,x,y+h/2,z)}}};
+const chair=(x,z)=>{shade(g,x,z,2.4,2);box(g,1.2,.35,1,dark,x,.45,z);box(g,1.2,.9,.22,dark,x,.9,z-.4);for(const s of[-.65,.65])box(g,.14,.6,1,gold,x+s,.55,z)};
+if(i==0)lobby({T,g,box,mat,sign,tex,city,shade,chair,plant,shelf,P,screens,marble,gold,dark,green,wood});
+if(i==1)studio({T,g,box,mat,sign,tex,city,shade,chair,plant,shelf,P,screens,marble,gold,dark,green,wood});if(i==2)museum({T,g,box,mat,sign,tex,city,shade,chair,plant,shelf,P,screens,marble,gold,dark,green,wood});if(i==3)lab({T,g,box,mat,sign,tex,city,shade,chair,plant,shelf,P,screens,marble,gold,dark,green,wood});
+if(i==4)career({T,g,box,mat,sign,tex,city,shade,chair,plant,shelf,P,screens,marble,gold,dark,green,wood});if(i==5)library({T,g,box,mat,sign,tex,city,shade,chair,plant,shelf,P,screens,marble,gold,dark,green,wood});if(roof)rooftop({T,g,box,mat,sign,tex,city,shade,chair,plant,shelf,P,screens,marble,gold,dark,green,wood});
+decorate({T,g,box,mat,sign,tex,city,shade,chair,plant,shelf,P,screens,marble,gold,dark,green,wood},i);
+for(const s of[-1,1])box(g,5.9,H,.12,i==6?marble:wood,s*4.05,H/2-.1,-.16);box(g,2.2,2.1,.12,marble,0,4.05,-.16);screenAt(g,-.23,Math.PI);
+const call=button(g,'▼▲',1.5,1.3,-.26,Math.PI,()=>{if(state=='idle'&&!busy&&gap<.5)arrive(call)});
+callButtons[i]=call;landingDoors[i]=[-1,1].map(s=>box(g,1.1,3,.035,steel,s*.55,1.5,-.22));g.position.y=i*H;S.add(g);
+box(S,11,.3,.6,dark,0,i*H-.2,5);box(S,3,.06,.05,glow,0,i*H+.1,4.7);for(const x of[-3.4,3.4])box(S,.25,H,.25,steel,x,i*H+H/2,5);
+return g};
+const callButtons=[],landingDoors=[];const rooms=N.map((n,i)=>build(i));
+for(const x of[-1.6,1.6])box(S,.08,H*8,.12,steel,x,H*3.5,4.35);
+S.fog=new T.Fog('#c9907a',35,150);
+const wm=tex(128,256,x=>{x.fillStyle='#34303c';x.fillRect(0,0,128,256);for(let r=6;r<250;r+=14)for(let c=6;c<120;c+=16){x.fillStyle=Math.random()<.35?'#ffd99a':'#667792';x.fillRect(c,r,10,8)}});
+const N3=180,town=new T.InstancedMesh(new T.BoxGeometry(1,1,1),mat({map:wm,emissive:'#fff',emissiveMap:wm,emissiveIntensity:.35,roughness:.4,metalness:.3}),N3),caps=new T.InstancedMesh(new T.BoxGeometry(1,1,1),dark,N3),o=new T.Object3D(),tint=new T.Color();
+for(let k=0;k<N3;k++){const side=k%2?1:-1,w=2+Math.random()*3,h=4+Math.random()*(k%9?14:28),x=(Math.random()-.5)*130,z=side<0?-24-Math.random()*75:20+Math.random()*75;o.position.set(x,h/2-7,z);o.scale.set(w,h,w);o.updateMatrix();town.setMatrixAt(k,o.matrix);town.setColorAt(k,tint.setHSL(Math.random(),.15,.6+Math.random()*.3));o.position.y=h-7+.4;o.scale.set(w*.6,.8,w*.6);o.updateMatrix();caps.setMatrixAt(k,o.matrix)}S.add(town,caps);
+const stone=mat({color:'#4a403e',roughness:.8}),dom=(x,z)=>{const c=(r,h,y,dx,m=stone,n=8)=>{const q=new T.Mesh(new T.ConeGeometry(r,h,n),m);q.position.set(x+dx,y,z);S.add(q)};for(const dx of[-2.6,2.6]){box(S,3.6,20,3.6,stone,x+dx,3,z);c(2.4,14,20,dx);for(const a of[-1.5,1.5])c(.45,4,15,dx+a)}box(S,7,11,12,stone,x,-1.5,z-6);c(5,6,7,0,stone,4)};dom(-13,-48);dom(15,55);
+for(const[x,z]of[[20,-60],[-25,60]]){box(S,1,38,1,stone,x,12,z);box(S,5,2,5,glow,x,27,z);box(S,.2,10,.2,stone,x,36,z)}
+const flat=(w,d,m,y,z)=>box(S,w,.1,d,m,0,y,z);flat(400,400,mat({color:'#2b2630',roughness:1}),-7.2,0);const water=mat({color:'#7a8fb0',metalness:.9,roughness:.15});flat(400,9,water,-7.05,-19);flat(400,7,water,-7.05,15);
+show=i=>{roomL.position.y=i*H+4.4};
+// Doors, travel and state machine
+let doorMotion=false;const doorsTo=async t=>{if(doorMotion){while(doorMotion)await wait(30)}if(gap==t||v)return;doorMotion=true;state=t?'doors opening':'doors closing';tone(t?240:180,.8);const a=gap;await tw(1300,k=>{gap=a+(t-a)*k;doors[0].position.x=-.55-gap*1.1;doors[1].position.x=.55+gap*1.1});state=t?'doors open':'idle';doorMotion=false};
+const travel=i=>new Promise(r=>{dest=i;done=r;state='accelerating'});
+const physics=d=>{if(dest==null)return;const left=dest*H-E.position.y,dir=Math.sign(left),brake=Math.sqrt(4*Math.abs(left))+.05,nv=Math.min(4,v+2*d,brake);state=nv==brake?'decelerating':nv<4?'accelerating':'travelling';v=nv;
+if(Math.abs(left)<=v*d+.003){E.position.y=dest*H;v=0;dest=null;state='arrived';done()}else E.position.y+=dir*v*d;
+};
+const serve=async()=>{if(busy)return;busy=true;while(queue.length&&pos.z>.35){const i=queue[0];if(i!=floor){await doorsTo(0);await travel(i);tone(880,1.2);tone(1175,1.2);setFloor(i)}queue.shift();light(lit[i],0);await doorsTo(1);if(queue.length)await wait(700)}busy=false; if(pos.z>.35&&!queue.length){busy=true;await move(V(0,1),0,500);await move(V(0,-2.1),0,850);busy=false;}};
+const press=i=>{if(i<0||i>6)return;if(!queue.includes(i)){queue.push(i);light(lit[i],1)}serve()};
+let yaw=0,pitch=0,aim=null,drag,moved=0,stride=0;const keys={},pos=new T.Vector3(0,1.7,-5),stick={x:0,y:0};
+const move=(to,y,ms)=>{const a=pos.clone(),y0=yaw,dy=Math.atan2(Math.sin(y-y0),Math.cos(y-y0)),p=pitch;return tw(ms,k=>{pos.lerpVectors(a,to,k);yaw=y0+dy*k;pitch=p*(1-k)})};
+const V=(x,z)=>new T.Vector3(x,1.7,z);
+const arrive=async call=>{busy=true;state='called';light(call,1);const near=floor;if(near==0){E.position.y=2*H;state='arriving';await travel(0)}tone(880,1.2);light(call,0);await doorsTo(1);await move(V(0,-1),Math.PI,900);await move(V(0,1.5),Math.PI,1400);await move(V(-.3,3),-.5,1300);await doorsTo(0);busy=false;if(queue.length)serve()};
+ride=async i=>{exitSurface();$('panel').classList.add('min');$('panel').scrollTop=0;$('guideIcon').textContent='+';$('toggle').setAttribute('aria-expanded','false');if(busy){if(pos.z>.35)press(i);return}if(pos.z<.35){busy=true;await doorsTo(1);await move(V(0,-1),Math.PI,900);await move(V(-.3,3),-.5,1500);busy=false}press(i)};
+const start=skip=>{$('intro').hidden=true;if(skip&&!busy){E.position.y=floor*H;pos.set(-.3,1.7,3);yaw=-.5;doorsTo(1)}};
+$('enter').onclick=()=>{start(false);arrive(callButtons[floor])};$('skip').onclick=()=>start(true);
+focusOn=()=>{if(aim){pos.copy(aim);aim=null;yaw=0}};
+const walk=(f,s)=>{if(activeSurface!==null||!$('detail').hidden||(!f&&!s))return;let x=pos.x-Math.sin(yaw)*f+Math.cos(yaw)*s,z=pos.z-Math.cos(yaw)*f-Math.sin(yaw)*s;
+if((pos.z>.1)!=(z>.1)&&(gap<.9||Math.abs(x)>.75))z=pos.z;if(Math.abs(z-.1)<.35&&gap<.9)z=pos.z;const L=z>.1?1.65:6.5;if(z<=.1&&z>-.6&&Math.abs(x)>.75)z=-.6;x=Math.max(-L,Math.min(L,x));z=Math.max(-12.2,Math.min(3.7,z));stride+=Math.hypot(x-pos.x,z-pos.z);if(stride>.8){stride=0;tone(95,.08)}pos.x=x;pos.z=z};
+$('look').onclick=async()=>{exitSurface();if(busy||v)return;if(pos.z>.1){busy=true;await move(V(.4,1.5),-Math.PI/2,700);busy=false}else ride(floor)};
+$('walk').onclick=async()=>{if(activeSurface!==null){exitSurface();return}if(busy||v)return;busy=true;const out=pos.z>0;await doorsTo(1);await move(V(0,out?1:-1),out?0:Math.PI,800);await move(out?V(0,-3.5):V(-.3,3),out?0:-.5,1500);busy=false};
+// Interaction: the camera and the object move; nothing is opened over the room
+let spot=null;
+const surface=document.createElement('div');surface.id='world-surface';surface.hidden=true;surface.innerHTML='';body.append(surface);
+const exitSurface=()=>{surface.hidden=true;surface.classList.remove('active');body.classList.remove('surface-open');activeSurface=null;spot=null};
+const enterSurface=async(i,target=null)=>{if(busy)return;busy=true;exitSurface();const o=target||installations[i];spot=o;
+const p=o.getWorldPosition(new T.Vector3()),r=target?.rotation.y||0;const distance=i===6?2.1:i===5?2.3:i===2?3.5:4.2;
+await move(V(Math.max(-6,Math.min(6,p.x+Math.sin(r)*distance)),Math.min(-.8,p.z+Math.cos(r)*distance)),r,650);pitch=Math.atan2(p.y-floor*H-1.7,distance);installSurface(surface,i);
+if(i===3&&target?.userData.category!=null)renderStory(surface,i,target.userData.category);
+if(target?.userData.chapter!=null)requestAnimationFrame(()=>{const chapters=surface.querySelectorAll(i===1?'.wall-chapter':'.career-stop');chapters[target.userData.chapter]?.scrollIntoView({block:'center',behavior:calm?'instant':'smooth'})});
+surface.hidden=false;surface.classList.add('active');body.classList.add('surface-open');activeSurface=i;busy=false;
+};
+const alignSurface=()=>{};
+const screenBack=document.createElement('button');screenBack.id='surface-back';screenBack.textContent='Walk around';screenBack.hidden=true;body.append(screenBack);screenBack.onclick=exitSurface;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&activeSurface!==null)exitSurface()});
+const projectSurface=(i,o)=>{selectedProject=i;selectedShot=0;enterSurface(2,o||screens[i])};
+
+const openUrl=u=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.click()};
+const go=async o=>{if(busy)return;const prev=spot;if(prev&&prev!==o&&prev.userData.focus)prev.userData.focus(false);busy=true;
+if(prev===o&&o!==laptop.scr){spot=null;await move(V(0,-3.5),0,800)}else{spot=o;const p=o.getWorldPosition(new T.Vector3()),r=o.rotation.y,d=o===laptop.scr?1.36:o.userData.go;if(o===laptop.scr)p.set(0,6*H+1.42,-7.03);
+await move(V(p.x+Math.sin(r)*d,p.z+Math.cos(r)*d),r,1000);pitch=Math.atan2(p.y%H-1.7,d);if(o.userData.focus)o.userData.focus(true)}busy=false};
+const tapScreen=(o,uv)=>projectSurface(o.userData.p,o);
+const form=document.createElement('div');form.id='laptop';form.hidden=true;form.innerHTML=`<h2>Let’s build something extraordinary.</h2><input id="ln" placeholder="Name" aria-label="Name"><input id="le" type="email" placeholder="Email" aria-label="Email"><input id="ls" placeholder="Subject" aria-label="Subject"><textarea id="lm" placeholder="Message" aria-label="Message"></textarea><a id="send" class="btn" target="_blank" href="mailto:wardanaeem2@gmail.com">Open in email app (you press send)</a><p><a href="mailto:wardanaeem2@gmail.com">wardanaeem2@gmail.com</a><a href="https://github.com/wardasanam" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/wardanaeem2/" target="_blank" rel="noopener">LinkedIn</a></p>`;body.append(form);
+form.oninput=()=>$('send').href=`mailto:wardanaeem2@gmail.com?subject=${encodeURIComponent($('ls').value)}&body=${encodeURIComponent($('lm').value+'\n\n'+$('ln').value+' '+$('le').value)}`;
+form.addEventListener('focusin',()=>{if(spot!==laptop.scr)go(laptop.scr)});
+// pin the form to the four projected corners of the laptop screen
+const pin=d=>{const near=activeSurface===6;laptop.lid.rotation.x+=((near?-.15:.12)-laptop.lid.rotation.x)*Math.min(1,d*4);
+form.hidden=true;if(form.hidden)return;laptop.scr.updateWorldMatrix(true,false);
+const q=[[-.6,.4285],[.6,.4285],[.6,-.4285],[-.6,-.4285]].map(([x,y])=>new T.Vector3(x,y,0).applyMatrix4(laptop.scr.matrixWorld).project(C));if(q.some(v=>v.z>1)){form.hidden=true;return}
+const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q.map(v=>[(v.x+1)/2*cv.clientWidth,(1-v.y)/2*cv.clientHeight]),a1=x1-x2,a2=x3-x2,sx=x0-x1+x2-x3,b1=y1-y2,b2=y3-y2,sy=y0-y1+y2-y3,den=a1*b2-a2*b1,g=(sx*b2-a2*sy)/den,h=(a1*sy-sx*b1)/den;
+form.style.transform=`matrix3d(${(x1-x0+g*x1)/420},${(y1-y0+g*y1)/420},0,${g/420},${(x3-x0+h*x3)/300},${(y3-y0+h*y3)/300},0,${h/300},0,0,1,0,${x0},${y0},0,1)`};
+const modal=open;open=i=>{if(body.classList.contains('quick'))return modal(i);if(floor===2&&screens[i])projectSurface(i);else {selectedProject=i;ride(2)}};
+$('explore-floor').onclick=()=>{if(pos.z>.1){$('walk').click();return}enterSurface(floor)};
+const cv=$('c'),ray=new T.Raycaster(),pick=e=>{ray.setFromCamera({x:e.clientX/cv.clientWidth*2-1,y:1-e.clientY/cv.clientHeight*2},C);const h=ray.intersectObjects(S.children,true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true});for(let o=h&&h.object;o;o=o.parent){if(o.userData.act)return o.userData.act;const u=o.userData;if(u.install!=null)return ()=>enterSurface(u.install,o);if(u.cv)return ()=>enterSurface(5,o).then(()=>surface.querySelector('[data-resume]')?.click());if(u.p!=null)return ()=>tapScreen(o,h.uv);if(u.go)return ()=>enterSurface(floor,o)}};
+cv.onpointerdown=e=>{if(activeSurface!==null)return;drag=[e.clientX,e.clientY];moved=0;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(activeSurface!==null)return;if(!drag){cv.style.cursor=pick(e)?'pointer':'grab';return}const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);yaw+=dx*.004;pitch=Math.max(-.8,Math.min(.8,pitch+dy*.003));drag=[e.clientX,e.clientY]};
+cv.onpointerup=e=>{drag=null;if(moved<9){const a=pick(e);a&&a()}};cv.onpointercancel=()=>drag=null;
+const joy=$('joy'),knob=joy.firstChild;
+joy.onpointerdown=joy.onpointermove=e=>{if(e.type=='pointerdown')joy.setPointerCapture(e.pointerId);if(!joy.hasPointerCapture(e.pointerId))return;const r=joy.getBoundingClientRect();stick.x=Math.max(-1,Math.min(1,(e.clientX-r.x)/45-1));stick.y=Math.max(-1,Math.min(1,(e.clientY-r.y)/45-1));knob.style.transform=`translate(${stick.x*25}px,${stick.y*25}px)`};
+joy.onpointerup=joy.onpointercancel=()=>{stick.x=stick.y=0;knob.style.transform=''};
+onkeydown=e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))keys[e.key.toLowerCase()]=1};onkeyup=e=>keys[e.key.toLowerCase()]=0;onblur=()=>{for(const k in keys)keys[k]=0};
+const size=()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.fov=C.aspect<1?82:66;C.updateProjectionMatrix()};onresize=size;size();
+if(matchMedia('(pointer:coarse)').matches)$('hint').textContent='Drag to look, use the joystick to move';
+let last=0,slow=0;R.setAnimationLoop(t=>{const d=Math.min(.05,(t-last)/1000);last=t;if(document.hidden)return;slow=d>.04?slow+1:0;if(slow>90&&R.getPixelRatio()>1.25){R.setPixelRatio(R.getPixelRatio()-.25);size();slow=0}physics(d);disp();if(!calm)spin.forEach(o=>o.rotation.y+=d*.18);landingDoors.forEach((dd,i)=>{const a=Math.abs(E.position.y-i*H)<.04?gap:0;dd[0].position.x=-.55-a*1.1;dd[1].position.x=.55+a*1.1});if(body.classList.contains('quick')||!$('detail').hidden){exitSurface();return;}$('movement').textContent=state;$('direction').textContent=dest==null?'READY':dest*H>E.position.y?'ASCENDING':'DESCENDING';$('walk').textContent=pos.z>.1?'Exit elevator':'Enter elevator';$('ind').textContent=N[Math.max(0,Math.min(6,Math.round(E.position.y/H)))];
+const inside=pos.z>.1,y=inside?E.position.y:floor*H;if(!busy&&!v)walk(((keys.w||keys.arrowup||0)-(keys.s||keys.arrowdown||0)-stick.y)*d*2.5,((keys.d||keys.arrowright||0)-(keys.a||keys.arrowleft||0)+stick.x)*d*2.5);
+rooms.forEach((r,i)=>r.visible=Math.abs(i*H-E.position.y)<H*1.3||(!inside&&i===floor));
+C.position.set(pos.x,y+pos.y+Math.sin(t*.045)*v*.0015+(spot||floor===6?0:Math.sin(t*.002)*.004),pos.z);C.rotation.set(pitch,yaw,0);if(resumeBook){const opened=activeSurface===5&&surface.classList.contains("reading");resumeBook.hinge.rotation.z+=((opened?2.45:0)-resumeBook.hinge.rotation.z)*Math.min(1,d*4);resumeBook.book.position.y+=((opened?1.28:.94)-resumeBook.book.position.y)*Math.min(1,d*4)}R.render(S,C);pin(d);alignSurface();screenBack.hidden=activeSurface===null});
+}catch(err){console.warn('WebGL unavailable:',err.message);three=false;enableCinematic()}
+const h=requestedHash,f=secs.findIndex(s=>s.id==h),p=P.findIndex(x=>x[0]==h);
+onhashchange=()=>{const k=location.hash.slice(1),i=secs.findIndex(s=>s.id==k),j=P.findIndex(x=>x[0]==k);if(j>=0)open(j);else if(i>=0)ride(i)};
+document.fonts.ready.then(()=>{$('panel').classList.add('min');if(three){setFloor(0);if(f>0||p>=0){$('intro').hidden=true;if(p>=0)selectedProject=p;ride(p>=0?2:f)}}});
+</script></body></html>

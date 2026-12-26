@@ -1,15 +1,15 @@
-# Warda Naeem — Front-End Developer Portfolio
+# Warda Naeem — The Creative Elevator
 
-[**Explore the live portfolio**](https://wardasanam.github.io/WardaNaeem-Portfolio/)
+[**Explore the Creative Elevator**](https://wardasanam.github.io/WardaNaeem-Portfolio/)
 
-An interactive, animated portfolio showcasing my front-end development and creative web projects. Based in Cologne, Germany.
+An immersive portfolio showcasing my front-end development and creative web projects, based in Cologne, Germany. Ride the Creative Elevator through seven distinct rooms or use the recruiter view.
 
 ## Portfolio features
 
-- Immersive animated workspace with camera zoom transitions.
-- Interactive project navigation and detailed screenshot galleries.
-- Responsive layout, custom SVG logo and animation pause control.
-- About section, résumé and contact links.
+- Seven architectural floors with elevator travel, door transitions and interactive exhibits.
+- Project gallery with original screenshots and live/GitHub links.
+- Interactive skills sculptures, career timeline and an animated résumé folio.
+- Three.js WebGL rendering plus responsive cinematic fallback and recruiter view.
 
 ## Selected projects (10)
 
@@ -30,9 +30,9 @@ Some storefronts use simulated checkout; optional backend features require confi
 
 ## Current website stack
 
-HTML5, CSS3, JavaScript and SVG, hosted on GitHub Pages.
+HTML5, CSS3, JavaScript, Three.js, WebGL and a cinematic CSS fallback, hosted on GitHub Pages.
 
-The current portfolio is maintained on the [`gh-pages` branch](https://github.com/wardasanam/WardaNaeem-Portfolio/tree/gh-pages). The default branch contains an earlier React-based portfolio implementation.
+The current portfolio is maintained on the [`gh-pages` branch](https://github.com/wardasanam/WardaNaeem-Portfolio/tree/gh-pages). The default branch contains the same complete source. Previous designs remain available in the branch histories.
 
 ## Run the current portfolio locally
 
@@ -49,3 +49,10 @@ Open http://localhost:8000 in your browser.
 - [GitHub](https://github.com/wardasanam)
 - [LinkedIn](https://www.linkedin.com/in/wardanaeem2/)
 - [Email](mailto:wardanaeem2@gmail.com)
+
+
+## Run locally
+
+`npm run dev` starts a dependency-free local server. `npm run build` copies the static site to `dist/` for hosting. Three.js is bundled under the supplied MIT license. The previous workspace design remains in repository commit history.
+
+The animated public résumé displays information already published in the portfolio; no private résumé PDF is included.
