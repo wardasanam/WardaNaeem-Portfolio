@@ -1,0 +1,11 @@
+{
+  "name": "warda-naeem-creative-elevator",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Creative Elevator portfolio — a static Three.js and cinematic experience",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node serve.mjs",
+    "preview": "node serve.mjs dist"
+  }
+}

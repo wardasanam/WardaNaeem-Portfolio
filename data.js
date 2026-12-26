@@ -95,12 +95,6 @@ const galleryScreens = {
     "Six-shade product catalogue",
     1348,
     926
-  ],
-  [
-    "aurela-nails-4.jpg",
-    "Shopping bag with sample item · demo checkout",
-    1363,
-    936
   ]
 ],
   "bloomcraft": [
@@ -162,3 +156,4 @@ const galleryScreens = {
     ]
   ],
 };
+
