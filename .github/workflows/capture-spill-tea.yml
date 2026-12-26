@@ -1,0 +1,68 @@
+name: Capture current Spill the Tea screenshots
+on:
+  push:
+    branches: ['qa/spill-tea-v3-screens']
+    paths: ['.github/workflows/capture-spill-tea.yml']
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: wardasanam/spill-the-tea
+          ref: 6dd830b12567b7f142967c2ceebcddbd7cef248f
+          path: tea-published
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Capture actual published build with WebGL
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tea-qa" assets
+          cd "$RUNNER_TEMP/tea-qa"
+          npm install --no-save playwright-core
+          cd "$GITHUB_WORKSPACE"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory tea-published >"$RUNNER_TEMP/tea-server.log" 2>&1 &
+          cat >"$RUNNER_TEMP/tea-qa/capture.cjs" <<'JS'
+          const {chromium}=require('playwright-core');
+          const path=require('node:path');
+          (async()=>{
+            const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+            const page=await browser.newPage({viewport:{width:1363,height:936},deviceScaleFactor:1});
+            page.on('pageerror',e=>console.log('Page error:',e.message));
+            page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,200))});
+            await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+            await page.getByRole('button',{name:'Skip Intro →'}).waitFor({timeout:30000});
+            await page.waitForTimeout(6500);
+            const webgl=await page.locator('canvas').count();
+            if(!webgl||await page.getByText('Café Lounge (Lite Mode)',{exact:true}).isVisible())throw new Error('Real 3D view unavailable');
+            const out=path.join(process.env.GITHUB_WORKSPACE,'assets');
+            const shot=async n=>{await page.screenshot({path:path.join(out,'spill-tea-v3-'+n+'.jpg'),type:'jpeg',quality:90}); console.log('Captured',n)};
+            await shot('intro');
+            await page.getByRole('button',{name:'Skip Intro →'}).click();
+            await page.getByRole('heading',{name:'SPILL THE TEA',exact:true}).waitFor();
+            await page.keyboard.press('Escape');
+            await page.waitForTimeout(3500);
+            await shot('cafe');
+            await page.getByRole('button',{name:'Confession Wall',exact:true}).click();
+            await page.getByText('Interactive 3D Confession Wall',{exact:true}).waitFor();
+            await page.waitForTimeout(3500);
+            await shot('wall');
+            await page.getByRole('button',{name:'Private Booth',exact:true}).click();
+            await page.waitForTimeout(2500);
+            await shot('booth');
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node "$RUNNER_TEMP/tea-qa/capture.cjs"
+          git add assets/spill-tea-v3-*.jpg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture four authentic screenshots of published Spill the Tea"
+          git push origin HEAD:qa/spill-tea-v3-screens
