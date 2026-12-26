@@ -139,26 +139,26 @@ const galleryScreens = {
   ],
   "spill-the-tea": [
     [
-      "spill-the-tea.jpg",
-      "Previous version · Cyber Acid feed",
+      "spill-tea-v3-intro.jpg",
+      "Cinematic café entrance",
       1363,
       936
     ],
     [
-      "spill-the-tea-2.jpg",
-      "Previous version · Animated sticker library",
+      "spill-tea-v3-cafe.jpg",
+      "Walkable 3D café lounge",
       1363,
       936
     ],
     [
-      "spill-the-tea-3.jpg",
-      "Previous version · Poll creator",
+      "spill-tea-v3-wall.jpg",
+      "Interactive 3D confession wall",
       1363,
       936
     ],
     [
-      "spill-the-tea-4.jpg",
-      "Previous version · Anime Lo-Fi feed",
+      "spill-tea-v3-booth.jpg",
+      "Private booth · anonymous confession composer",
       1363,
       936
     ]
