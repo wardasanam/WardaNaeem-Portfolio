@@ -11,7 +11,7 @@ An immersive portfolio showcasing my front-end development and creative web proj
 - Interactive skills sculptures, career timeline and an animated résumé folio.
 - Three.js WebGL rendering plus responsive cinematic fallback and recruiter view.
 
-## Selected projects (10)
+## Selected projects (11)
 
 | Project | Description | Technologies | Links |
 | --- | --- | --- | --- |
@@ -25,6 +25,7 @@ An immersive portfolio showcasing my front-end development and creative web proj
 | FRAME — Virtual Art Gallery | An immersive museum with 3D navigation, interactive paintings, a sculpture studio, guided tours and an accessible 2D exhibition. | React, Three.js, WebGL, Vite, Tailwind CSS, Lucide React | [Live demo](https://wardasanam.github.io/frame-art-gallery/) · [Source](https://github.com/wardasanam/frame-art-gallery) |
 | LUXE — Beyond Driving | Cinematic automotive configurator with real-time vehicle finishes, virtual showrooms and a simulated test drive. | JavaScript, Three.js, WebGL 2, GSAP, Tailwind CSS, HTML5, Web Audio API | [Live demo](https://wardasanam.github.io/luxe-beyond-driving/) · [Source](https://github.com/wardasanam/luxe-beyond-driving) |
 | ORBIT — Beyond Our World | Interactive solar system explorer featuring cinematic planet journeys, spacecraft flight, surface expeditions and a Canvas fallback. | HTML5, CSS3, JavaScript, Three.js, WebGL, GLSL, Canvas 2D, Web Audio API | [Live demo](https://wardasanam.github.io/orbit-beyond-our-world/) · [Source](https://github.com/wardasanam/orbit-beyond-our-world) |
+| AUREON — Above the Ordinary | Interactive 54-floor luxury tower with selectable windows, distinct residence typologies, rooftop and entrance spaces, and a floor-plan fallback. | React, Three.js, WebGL, Vite, JavaScript, CSS3, GLB, PBR | [Live demo](https://wardasanam.github.io/aureon/) · [Source](https://github.com/wardasanam/aureon) |
 
 Some storefronts use simulated checkout; optional backend features require configuration.
 

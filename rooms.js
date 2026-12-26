@@ -28,7 +28,8 @@ function museum(k){const{T,g,box,mat,gold,marble,dark,green,P}=k,R=6.5,cz=-5.8;
  add(k,new T.CylinderGeometry(6.78,6.78,5,64,1,true,Math.PI-1.45,2.9),wall,0,2.5,cz);
  for(const y of[.1,4.55])add(k,new T.TorusGeometry(6.72,.035,6,96,2.9),new T.MeshBasicMaterial({color:'#ffe2ad'}),0,y,cz).rotation.set(Math.PI/2,0,-Math.PI/2-1.45);
  
- P.forEach((p,n)=>{const a=(n%5-2)*.52,y=n<5?3.15:1.25,at=r=>[Math.sin(a)*r,cz-Math.cos(a)*r];
+ const upperCount=Math.ceil(P.length/2), lowerCount=P.length-upperCount;
+ P.forEach((p,n)=>{const upper=n<upperCount,cols=upper?upperCount:lowerCount,col=upper?n:n-upperCount,step=Math.min(.52,2.30/Math.max(1,cols-1)),a=(col-(cols-1)/2)*step,y=upper?3.15:1.25,at=r=>[Math.sin(a)*r,cz-Math.cos(a)*r];
   const t=k.tex(1024,680,(c,w,h)=>{c.fillStyle='#0b0b10';c.fillRect(0,0,w,h)});
   const img=new Image();let shot=0,info=false,ctl=false;
   const paint=()=>{const c=t.image.getContext('2d');c.fillStyle='#0b0b10';c.fillRect(0,0,1024,680);c.fillStyle='#fff';
