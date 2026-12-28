@@ -81,6 +81,26 @@ function rooftop(k){const{T,g,box,mat,wood,gold,dark,marble}=k,glass=mat({color:
  box(g,2.5,.1,1.25,wood,0,.87,-6.75);for(const x of[-1.15,1.15])for(const z of[-7.25,-6.25])box(g,.08,.84,.08,dark,x,.42,z);
  box(g,1.26,.04,.72,alu,0,.94,-6.6).userData.install=6;box(g,1.08,.008,.38,dark,0,.964,-6.72);box(g,.4,.008,.2,dark,0,.964,-6.37);
  const lid=new T.Group();lid.position.set(0,.96,-6.97);lid.rotation.x=-.12;g.add(lid);lid.userData.install=6;box(lid,1.26,.92,.03,alu,0,.46,-.022);
- const scr=add(k,new T.PlaneGeometry(1.2,.857),new T.MeshBasicMaterial({color:'#10161a',toneMapped:false}),0,.46,0,lid);scr.userData.go=1.36;laptop={scr,lid};
+ // An always-on laptop welcome screen, with a clear action even before getting close.
+ const welcome=k.tex(1024,732,(c,w,h)=>{
+  const bg=c.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#19262d');bg.addColorStop(1,'#10161a');c.fillStyle=bg;c.fillRect(0,0,w,h);
+  c.textAlign='center';c.fillStyle='#e7c783';c.font='600 42px sans-serif';c.fillText('CONTACT',w/2,120);
+  c.fillStyle='#fff4e3';c.font='600 110px Georgia, serif';c.fillText('Let’s build',w/2,285);c.fillText('together.',w/2,402);
+  c.fillStyle='#e7c783';c.fillRect(392,455,240,5);c.fillStyle='#fff4e3';c.font='600 46px sans-serif';c.fillText('Tap to contact me',w/2,570);
+ });
+ const scr=add(k,new T.PlaneGeometry(1.2,.857),new T.MeshBasicMaterial({map:welcome,toneMapped:false}),0,.46,0,lid);scr.userData.go=1.36;scr.userData.install=6;laptop={scr,lid};
+ // Open-air lettering is part of the rooftop scene, not a blocking information board.
+ const invitation=k.tex(1600,540,(c,w,h)=>{
+  c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+  const line=(t,y,font,color,outline)=>{c.font=font;c.lineWidth=outline;c.strokeStyle='#25303d';c.strokeText(t,w/2,y,w-48);c.fillStyle=color;c.fillText(t,w/2,y,w-48)};
+  line('Let’s build together.',185,'600 150px Georgia, serif','#fff4e3',9);
+  c.fillStyle='#e7c783';c.fillRect(w/2-100,290,200,5);
+  line('Tap the laptop to get in touch',382,'600 68px sans-serif','#fff4e3',7);
+ });
+ const lettering=add(k,new T.PlaneGeometry(3.9,1.32),new T.MeshBasicMaterial({map:invitation,transparent:true,depthWrite:false,toneMapped:false}),0,2.65,-8.65);
+ lettering.userData.install=6;
+ // Slim brass supports end below the lettering, keeping the skyline open.
+ box(g,3.8,.035,.075,gold,0,1.99,-8.68);
+ for(const x of[-1.88,1.88])box(g,.035,1.99,.05,gold,x,.995,-8.68);
  cyl(k,.075,.06,.15,marble,.98,.995,-6.55);add(k,new T.TorusGeometry(.04,.012,8,20),marble,1.07,1,-6.55);box(g,.4,.04,.3,mat({color:'#5a2222'}),-.95,.94,-6.55);
  box(g,.7,.1,.65,dark,1.75,.55,-6.3);box(g,.7,.8,.1,dark,1.75,1,-6.62);cyl(k,.05,.05,.5,alu,1.75,.27,-6.3);cyl(k,.35,.35,.05,alu,1.75,.03,-6.3)}
