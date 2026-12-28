@@ -38,7 +38,7 @@ function decorate(k,i){
   ribbon(5.99,.052,4.993,light,true);
  }
  if(i===3){for(let j=0;j<6;j++){const a=j*Math.PI/3;const x=4.8*Math.sin(a),z=-7+3.1*Math.cos(a);box(g,.62,.48,.62,stone,x,.24,z);const mesh=new T.Mesh(new T.OctahedronGeometry(.32,0),mat({color:colors[i],metalness:.8,roughness:.15,emissive:'#123f55'}));mesh.position.set(x,.96,z);g.add(mesh);spin.push(mesh)}}
- if(i===5){for(let j=0;j<9;j++){const x=-5.4+j*1.35;box(g,.13,4.5,.18,gold,x,2.25,-11.6)}}
+ // Education: leave the degree wall unobstructed. Retain the perimeter portals and bookcases.
  if(i===6){for(const x of[-6.85,6.85]){box(g,.05,1.15,12.5,glass,x,.58,-6.5);box(g,.08,.05,12.5,gold,x,1.18,-6.5)}}
  // The original rooms contain their own objects and wall lettering. No universal display.
  const anchors=[[0,1.8,-9.6],[0,2.4,-12.7],[0,2.5,-11],[0,2.5,-7],[0,2.5,-12],[0,.95,-6.5],[0,1.42,-7]];
